@@ -60,6 +60,7 @@ export const A2UI_PROMPT_EXAMPLE_IDS = [
   'cloud-costs',
   'branch-check',
   'event-signup',
+  'data-table-links',
 ] as const;
 
 export const A2UI_PROMPT_EXAMPLES: A2uiExample[] = loadExamples(undefined, A2UI_PROMPT_EXAMPLE_IDS);

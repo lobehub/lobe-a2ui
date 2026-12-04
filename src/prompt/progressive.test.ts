@@ -50,6 +50,17 @@ describe('progressive prompt', () => {
     expect(docs).toContain('### Examples:');
   });
 
+  it('advertises the DataTable link format, with a copyable example on demand', () => {
+    // The always-on index says a link column exists; the docs carry the shape and a small example.
+    expect(getA2uiSystemPrompt()).toMatch(
+      /- DataTable\(.*whose "link" cells open a PR, branch, issue/,
+    );
+    const docs = runA2uiDocsTool({ components: ['DataTable'] });
+    expect(docs).toContain('"format":"link"');
+    expect(docs).toContain('row-level link');
+    expect(docs).toContain('https://github.com/lobehub/lobehub/pull/300');
+  });
+
   it('returns the schemas of the components a failed card got wrong', () => {
     const result = runA2uiTool({
       operations: [
