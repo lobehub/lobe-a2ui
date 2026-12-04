@@ -10,6 +10,7 @@ import type { A2uiActionPayload, A2uiSurfaceRecord, A2uiSurfaceState } from '../
 import { createLobeFunctions, LOBE_COMPONENTS } from './components';
 import { a2ui } from './components/a2ui';
 import { useA2uiHost } from './host';
+import { hasSeveralPanels } from './panels';
 import { A2uiRecordContext } from './record';
 
 /** One rendering catalog per locale: formatNumber, formatDate and the rest read it. */
@@ -83,8 +84,11 @@ export const SurfaceView = memo<SurfaceViewProps>(({ record, state, onAction }) 
       aria-disabled={submitted || undefined}
       className={cx(styles.root, submitted && styles.submitted)}
     >
-      {/* The official playground's floor: a dot grid the surface's components stand on. */}
-      <div className={a2ui.floor} data-a2ui="floor">
+      {/* A plain floor; the official playground's dot grid only under several panels. */}
+      <div
+        className={cx(a2ui.floor, hasSeveralPanels(surface.componentsModel) && a2ui.dots)}
+        data-a2ui="floor"
+      >
         <A2uiRecordContext value={record}>
           <A2uiSurface surface={surface as never} />
         </A2uiRecordContext>
