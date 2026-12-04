@@ -45,9 +45,6 @@ export const a2ui = createStaticStyles(({ css, cssVar }) => ({
     color: var(--a2-foreground);
 
     background-color: var(--a2-floor);
-    background-image: radial-gradient(circle at 1px 1px, var(--a2-dot) 1px, transparent 0);
-    background-position: -1px -1px;
-    background-size: 18px 18px;
 
     /* Dark: an inner top highlight and a faint sheen instead of a drop shadow, as in the official look. */
     :root[data-theme='dark'] & {
@@ -57,6 +54,12 @@ export const a2ui = createStaticStyles(({ css, cssVar }) => ({
         0 1px 2px rgb(0 0 0 / 30%);
       --a2-dot: color-mix(in srgb, ${cssVar.colorText} 5.5%, transparent);
     }
+  `,
+  // The official dot grid, for a floor that holds several panels.
+  dots: css`
+    background-image: radial-gradient(circle at 1px 1px, var(--a2-dot) 1px, transparent 0);
+    background-position: -1px -1px;
+    background-size: 18px 18px;
   `,
   // Every boxed component: surface, hairline, 14px corners, a soft shadow (dark: inner highlight).
   card: css`

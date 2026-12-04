@@ -11,6 +11,7 @@ import { LUCIDE_NAMES } from '../icons';
 import { loadExamples } from '../prompt';
 import { validateSurface } from '../validate';
 import { A2uiIcon } from './components';
+import { a2ui } from './components/a2ui';
 import { A2uiHostProvider, resolveA2uiLocale } from './host';
 import { LUCIDE_ICONS } from './icons/lucide';
 import { SurfaceList, SurfaceView } from './SurfaceView';
@@ -67,7 +68,7 @@ describe('SurfaceView', () => {
     expect(await screen.findByText('Offsite')).toBeTruthy();
     expect(screen.getByText('Best match')).toBeTruthy();
     expect(screen.getByText('¥440')).toBeTruthy();
-    // The surface stands on the official dot-grid floor.
+    // The surface stands on its floor.
     expect(document.querySelector('[data-a2ui="floor"]')).toBeTruthy();
 
     fireEvent.click(screen.getByText('Book it'));
@@ -86,6 +87,24 @@ describe('SurfaceView', () => {
       { wrapper },
     );
     expect(screen.getByText('Offsite · ¥440')).toBeTruthy();
+  });
+});
+
+describe('floor', () => {
+  it.each([
+    ['one card', 'user-profile', false],
+    ['one panel under a heading', 'model-comparison', false],
+    ['text only', 'scaffold-simple-text', false],
+    ['several panels', 'service-health', true],
+    ['panels in a grid', 'vendor-comparison', true],
+  ])('draws the dot grid only under several panels: %s', async (_, id, dotted) => {
+    const result = validateSurface(loadExamples(undefined, [id])[0].messages);
+    if (!result.ok) throw new Error(result.errors.join());
+    const { container } = render(<SurfaceView record={result.record} />, { wrapper });
+    await vi.waitFor(() => expect(container.querySelector('[data-a2ui="floor"]')).toBeTruthy());
+    const floor = container.querySelector('[data-a2ui="floor"]')!;
+    // cx merges the two styles into one class, so compare with the plain floor's.
+    expect(floor.className !== a2ui.floor).toBe(dotted);
   });
 });
 
