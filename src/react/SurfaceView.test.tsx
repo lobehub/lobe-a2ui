@@ -375,6 +375,92 @@ describe('host', () => {
   });
 });
 
+describe('DataTable link cells', () => {
+  const branches = (rows: Record<string, unknown>[]) => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            {
+              columns: [
+                { format: 'link', key: 'pr', label: 'PR' },
+                { format: 'badge', key: 'state', label: 'State' },
+                { format: 'number', key: 'files', label: 'Files' },
+              ],
+              component: 'DataTable',
+              id: 'root',
+              rows,
+              title: 'Branches',
+            },
+          ],
+          surfaceId: 'branches',
+        },
+        version: '1.0',
+      },
+    ]);
+    if (!result.ok) throw new Error(result.errors.join());
+    return result.record;
+  };
+
+  const pr = (number: number) => ({
+    href: `https://github.com/lobehub/lobehub/pull/${number}`,
+    text: `#${number}`,
+  });
+
+  it('draws a { text, href } cell as a link in a new tab, next to the other formats', async () => {
+    render(
+      <SurfaceView
+        record={branches([
+          { files: 1200, pr: pr(300), state: 'active' },
+          { files: 8, pr: { href: 'https://github.com/lobehub/lobehub/pull/287', text: '#287' } },
+        ])}
+      />,
+      { wrapper },
+    );
+
+    const link = await screen.findByRole('link', { name: '#300' });
+    expect(link.getAttribute('href')).toBe('https://github.com/lobehub/lobehub/pull/300');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    // A badge column and a number column read as before beside the link column.
+    expect(screen.getByText('active')).toBeTruthy();
+    expect(screen.getByText('1,200')).toBeTruthy();
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('draws a cell without an https target as plain text', async () => {
+    render(
+      <SurfaceView
+        record={branches([
+          { pr: '#287' },
+          { pr: { href: 'http://github.com/lobehub/lobehub/pull/286', text: '#286' } },
+          { pr: { text: '#285' } },
+          { state: 'draft' },
+        ])}
+      />,
+      { wrapper },
+    );
+
+    expect(await screen.findByText('#287')).toBeTruthy();
+    expect(screen.getByText('#286')).toBeTruthy();
+    expect(screen.getByText('#285')).toBeTruthy();
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+
+  it('sorts a link column by the text it shows', async () => {
+    const { container } = render(
+      <SurfaceView record={branches([{ pr: pr(300) }, { pr: pr(99) }])} />,
+      { wrapper },
+    );
+    await screen.findByText('#300');
+    fireEvent.click(screen.getByText('PR'));
+    await vi.waitFor(() => {
+      const shown = [...container.querySelectorAll('tbody a')].map((a) => a.textContent);
+      expect(shown).toEqual(['#99', '#300']);
+    });
+  });
+});
+
 describe('locale', () => {
   it('resolves language tags to built-in labels', () => {
     expect(resolveA2uiLocale('zh-CN')).toBe('zh-CN');

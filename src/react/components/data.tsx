@@ -36,6 +36,7 @@ import type { ReactNode } from 'react';
 
 import { A2UI_LIST_LIMITS } from '../../constants';
 import { useA2uiHost } from '../host';
+import { a2ui } from './a2ui';
 import { formatNumber, isNumberFormat } from './format';
 import { useLucideIcon } from './icon';
 import { cell, childrenOf, define, rowsOf, safeUrl } from './shared';
@@ -123,6 +124,29 @@ const dateText = (value: unknown, locale?: string) => {
 
 type ColumnInput = { align?: string; format?: string; key: string; label?: string };
 
+/** A `link` cell: `{ text, href }`, or a plain value whose text is also its target. */
+type LinkCell = { href?: unknown; text?: unknown };
+
+const linkCell = (value: unknown) => {
+  const record =
+    typeof value === 'object' && value !== null && !Array.isArray(value)
+      ? (value as LinkCell)
+      : undefined;
+  const href = safeUrl(record ? record.href : value);
+  return { href, label: record ? cell(record.text) || href || '' : cell(value) };
+};
+
+/** A cell with an https target opens in a new tab; without one it stays plain text. */
+const link = (value: unknown): ReactNode => {
+  const { href, label } = linkCell(value);
+  if (!href) return label;
+  return (
+    <a className={a2ui.link} href={href} rel="noopener noreferrer" target="_blank">
+      {label || href}
+    </a>
+  );
+};
+
 export const DataTableView = define('DataTable', ({ props }) => {
   const locale = useA2uiHost()?.locale;
   const columns = rowsOf<ColumnInput>(props.columns, 12).filter(
@@ -146,6 +170,7 @@ export const DataTableView = define('DataTable', ({ props }) => {
           dataIndex: column.key,
           key: column.key,
           render: (value: unknown): ReactNode => {
+            if (column.format === 'link') return link(value);
             if (column.format === 'badge')
               return value === '' || value == null ? null : badge(cell(value));
             if (column.format === 'date') return dateText(value, locale);
@@ -156,9 +181,13 @@ export const DataTableView = define('DataTable', ({ props }) => {
           sorter: (a: Row, b: Row) => {
             const x = a[column.key];
             const y = b[column.key];
-            return typeof x === 'number' && typeof y === 'number'
-              ? x - y
-              : cell(x).localeCompare(cell(y));
+            if (typeof x === 'number' && typeof y === 'number') return x - y;
+            // A link cell is an object: sort by the label it shows, and read "#300" after "#99".
+            if (column.format === 'link')
+              return linkCell(x).label.localeCompare(linkCell(y).label, undefined, {
+                numeric: true,
+              });
+            return cell(x).localeCompare(cell(y));
           },
           title: column.label ?? column.key,
         };
