@@ -2,6 +2,12 @@
 
 # Changelog
 
+# [1.5.0](https://github.com/lobehub/lobe-a2ui/compare/v1.4.2...v1.5.0) (2026-12-04)
+
+### ✨ Features
+
+- **react**: Link cells in DataTable columns, closes [#10](https://github.com/lobehub/lobe-a2ui/issues/10) ([59fa456](https://github.com/lobehub/lobe-a2ui/commit/59fa456))
+
 ## [1.4.2](https://github.com/lobehub/lobe-a2ui/compare/v1.4.1...v1.4.2) (2026-12-04)
 
 ### 💄 Styles
