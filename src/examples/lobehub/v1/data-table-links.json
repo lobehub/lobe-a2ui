@@ -1,0 +1,66 @@
+{
+  "description": "A DataTable with a link column: PR numbers open their pull request in a new tab, beside a badge column and a number column; a row without an href reads as plain text.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "pr-links",
+        "catalogId": "https://lobehub.com/a2ui/catalog/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "pr-links",
+        "components": [
+          {
+            "id": "root",
+            "component": "DataTable",
+            "title": "Branch check, Friday",
+            "columns": [
+              {
+                "key": "pr",
+                "label": "PR",
+                "format": "link"
+              },
+              {
+                "key": "state",
+                "label": "State",
+                "format": "badge"
+              },
+              {
+                "key": "files",
+                "label": "Files",
+                "format": "number"
+              }
+            ],
+            "rows": [
+              {
+                "pr": {
+                  "text": "#300",
+                  "href": "https://github.com/lobehub/lobehub/pull/300"
+                },
+                "state": "merged",
+                "files": 12
+              },
+              {
+                "pr": {
+                  "text": "#287",
+                  "href": "https://github.com/lobehub/lobehub/pull/287"
+                },
+                "state": "in review",
+                "files": 4
+              },
+              {
+                "pr": "#285",
+                "state": "draft",
+                "files": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "name": "Data Table Links"
+}
