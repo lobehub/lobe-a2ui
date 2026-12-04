@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.4.2](https://github.com/lobehub/lobe-a2ui/compare/v1.4.1...v1.4.2) (2026-12-04)
+
+### 💄 Styles
+
+- **react**: Dot grid only under several panels, closes [#9](https://github.com/lobehub/lobe-a2ui/issues/9) ([1b42b26](https://github.com/lobehub/lobe-a2ui/commit/1b42b26))
+
 ## [1.4.1](https://github.com/lobehub/lobe-a2ui/compare/v1.4.0...v1.4.1) (2026-11-28)
 
 ### 🎫 Chores
