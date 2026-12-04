@@ -771,7 +771,15 @@
                         "anyOf": [
                           {
                             "type": "string",
-                            "enum": ["text", "number", "currency", "percent", "badge", "date"]
+                            "enum": [
+                              "text",
+                              "number",
+                              "currency",
+                              "percent",
+                              "badge",
+                              "date",
+                              "link"
+                            ]
                           },
                           {
                             "$ref": "common_types.json#/$defs/DataBinding"
