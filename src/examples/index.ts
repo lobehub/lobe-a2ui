@@ -48,6 +48,7 @@ import lobehub_branch_check from './lobehub/v1/branch-check.json';
 import lobehub_city_walk from './lobehub/v1/city-walk.json';
 import lobehub_cloud_costs from './lobehub/v1/cloud-costs.json';
 import lobehub_code_answer from './lobehub/v1/code-answer.json';
+import lobehub_data_table_links from './lobehub/v1/data-table-links.json';
 import lobehub_dinner_party from './lobehub/v1/dinner-party.json';
 import lobehub_event_signup from './lobehub/v1/event-signup.json';
 import lobehub_model_comparison from './lobehub/v1/model-comparison.json';
@@ -116,6 +117,7 @@ export const A2UI_EXAMPLES = {
   { ...lobehub_city_walk, catalog: 'lobehub', id: 'city-walk' },
   { ...lobehub_cloud_costs, catalog: 'lobehub', id: 'cloud-costs' },
   { ...lobehub_code_answer, catalog: 'lobehub', id: 'code-answer' },
+  { ...lobehub_data_table_links, catalog: 'lobehub', id: 'data-table-links' },
   { ...lobehub_dinner_party, catalog: 'lobehub', id: 'dinner-party' },
   { ...lobehub_event_signup, catalog: 'lobehub', id: 'event-signup' },
   { ...lobehub_model_comparison, catalog: 'lobehub', id: 'model-comparison' },

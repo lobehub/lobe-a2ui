@@ -714,7 +714,7 @@
     },
     "DataTable": {
       "type": "object",
-      "description": "Sortable, filterable table (TanStack Table). columns [{key,label,format?}], rows are objects keyed by column key.",
+      "description": "Sortable, filterable table (TanStack Table) whose \"link\" cells open a PR, branch, issue or other https page in a new tab. Columns are [{key,label,format?}]; rows are objects keyed by column key. A link cell is {text, href}, or a plain string whose text is also its target; href must be https, and a cell without a valid one reads as plain text. Use link when a PR number, branch or issue needs its own target; do not use it to make a whole row clickable, as there is no row-level link.",
       "properties": {
         "component": {
           "const": "DataTable"
@@ -768,6 +768,7 @@
                         ]
                       },
                       "format": {
+                        "description": "How the cells read: text (default), number, currency, percent, badge, date, or link (each cell is {text, href} or a string, and opens in a new tab; href must be https, otherwise the cell is text).",
                         "anyOf": [
                           {
                             "type": "string",
