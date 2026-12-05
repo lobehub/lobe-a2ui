@@ -2,6 +2,16 @@
 
 # Changelog
 
+# [1.7.0](https://github.com/lobehub/lobe-a2ui/compare/v1.6.0...v1.7.0) (2026-12-05)
+
+### ✨ Features
+
+- **react**: Draw surfaces inside A2uiScope from @lobehub/ui/a2ui, closes [lobehub/lobe-ui#837](https://github.com/lobehub/lobe-ui/issues/837) ([4038d98](https://github.com/lobehub/lobe-a2ui/commit/4038d98))
+
+### 🎫 Chores
+
+- Drop stylelint from lint-staged ([77a4bb1](https://github.com/lobehub/lobe-a2ui/commit/77a4bb1))
+
 # [1.6.0](https://github.com/lobehub/lobe-a2ui/compare/v1.5.0...v1.6.0) (2026-12-05)
 
 ### ✨ Features
