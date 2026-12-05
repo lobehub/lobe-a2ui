@@ -11,56 +11,17 @@ import {
   Video,
 } from '@lobehub/ui';
 import { MetricStrip, StatCard } from '@lobehub/ui/dashboard';
-import { type ReactNode } from 'react';
 
 import { A2UI_LIST_LIMITS } from '../../constants';
 import { useA2uiLabels } from '../host';
 import { A2uiIcon } from './icon';
-import { cell, define, rowsOf, safeUrl, styles } from './shared';
+import { inline } from './inline';
+import { cell, define, rowsOf, safeUrl } from './shared';
 
 // --- Basic catalog ---------------------------------------------------------------------------
 
 const HEADING = /^(#{1,6})\s+(\S[^\n]*)$/;
 const HEADING_SIZE = [24, 20, 18, 16, 14, 14];
-
-const INLINE = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\(https:\/\/[^\s)]+\))/g;
-const LINK = /^\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)$/;
-
-/** A caption's inline Markdown: `code`, **bold** and https [links](https://…); anything else stays as written. */
-const inline = (text: string): ReactNode[] => {
-  let at = 0;
-  return text.split(INLINE).map((part) => {
-    // Keyed by where the part starts in the text: stable, and unique even when parts repeat.
-    const key = at;
-    at += part.length;
-    if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
-      return (
-        <code className={styles.code} key={key}>
-          {part.slice(1, -1)}
-        </code>
-      );
-    const link = LINK.exec(part);
-    if (link)
-      return (
-        <a
-          className={styles.link}
-          href={link[2]}
-          key={key}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {link[1]}
-        </a>
-      );
-    if (part.length > 4 && part.startsWith('**') && part.endsWith('**'))
-      return (
-        <Text as="strong" fontSize={12} key={key} weight={500}>
-          {part.slice(2, -2)}
-        </Text>
-      );
-    return part;
-  });
-};
 
 /** Markdown text; a one-line heading draws as a heading, a caption smaller and muted. */
 export const TextView = define('Text', ({ props }) => {
@@ -180,11 +141,11 @@ export const MetricsView = define('Metrics', ({ props }) => (
   <MetricStrip
     variant="a2ui"
     items={rowsOf<MetricInput>(props.items, A2UI_LIST_LIMITS.Metrics.items).map((item) => ({
-      delta: item.delta,
+      delta: item.delta === undefined ? undefined : inline(String(item.delta)),
       direction: item.direction,
-      hint: item.hint,
-      label: item.label,
-      value: item.value,
+      hint: item.hint === undefined ? undefined : inline(String(item.hint)),
+      label: inline(String(item.label ?? '')),
+      value: inline(String(item.value ?? '')),
       valueTone: item.tone === 'bad' ? 'danger' : item.tone === 'warn' ? 'warning' : undefined,
     }))}
   />
@@ -206,14 +167,14 @@ export const TableView = define('Table', ({ props }) => {
       locale={{ emptyText: labels.empty }}
       pagination={false}
       rowKey={(_, index) => String(index)}
-      title={title ? () => title : undefined}
+      title={title ? () => inline(title) : undefined}
       variant="a2ui"
       columns={columns.map((column) => ({
         align: column.align === 'end' ? 'right' : column.align === 'center' ? 'center' : undefined,
         dataIndex: column.key,
         key: column.key,
-        render: (value: unknown) => cell(value),
-        title: column.label ?? column.key,
+        render: (value: unknown) => inline(cell(value)),
+        title: inline(column.label ?? column.key),
       }))}
     />
   );
@@ -227,7 +188,11 @@ export const KeyValueView = define('KeyValue', ({ props }) => (
     items={rowsOf<{ label?: unknown; value?: unknown }>(
       props.items,
       A2UI_LIST_LIMITS.KeyValue.items,
-    ).map((item, index) => ({ children: cell(item.value), key: index, label: cell(item.label) }))}
+    ).map((item, index) => ({
+      children: inline(cell(item.value)),
+      key: index,
+      label: inline(cell(item.label)),
+    }))}
   />
 ));
 
@@ -245,22 +210,24 @@ export const StepsView = define('Steps', ({ props }) => (
     orientation="vertical"
     variant="a2ui"
     items={rowsOf<StepInput>(props.items, A2UI_LIST_LIMITS.Steps.items).map((item, index) => ({
-      description: item.detail ? cell(item.detail) : undefined,
+      description: item.detail ? inline(cell(item.detail)) : undefined,
       key: index,
       status: STEP_STATUS[item.status as string] ?? 'wait',
-      time: item.meta ? cell(item.meta) : undefined,
-      title: cell(item.title),
+      time: item.meta ? inline(cell(item.meta)) : undefined,
+      title: inline(cell(item.title)),
     }))}
   />
 ));
 
 export const StatisticView = define('Statistic', ({ props }) => (
   <StatCard
-    hint={props.caption ? String(props.caption) : undefined}
-    label={String(props.label ?? '')}
-    value={`${props.prefix ? String(props.prefix) : ''}${String(props.value ?? '')}${props.suffix ? ` ${String(props.suffix)}` : ''}`}
+    hint={props.caption ? inline(String(props.caption)) : undefined}
+    label={inline(String(props.label ?? ''))}
     valueTone={props.tone === 'error' ? 'danger' : props.tone === 'warning' ? 'warning' : undefined}
     variant="a2ui"
+    value={inline(
+      `${props.prefix ? String(props.prefix) : ''}${String(props.value ?? '')}${props.suffix ? ` ${String(props.suffix)}` : ''}`,
+    )}
   />
 ));
 
