@@ -25,8 +25,8 @@ import { useA2uiHost } from '../host';
 import { useA2uiRecord } from '../record';
 import { a2ui } from './a2ui';
 import { useLucideIcon, useLucideResolver } from './icon';
-import { InFormContext } from './input';
 import { inline } from './inline';
+import { InFormContext } from './input';
 import { cell, childrenOf, define, rowsOf, safeUrl } from './shared';
 
 /**
@@ -94,7 +94,8 @@ const ListRows = ({
     typeof item === 'string'
       ? { key: index, label: item }
       : {
-          description: item.description === undefined ? undefined : inline(String(item.description)),
+          description:
+            item.description === undefined ? undefined : inline(String(item.description)),
           icon: iconOf(item.icon),
           key: index,
           label: inline(cell(item.label)),
@@ -108,7 +109,6 @@ const ListRows = ({
       direction={direction}
       items={rows as never}
       marker={marker ?? (rich ? 'rich' : undefined)}
-      variant="a2ui"
       onClick={onPick ? ({ key }: { key: unknown }) => onPick(Number(key)) : undefined}
     />
   );
@@ -165,7 +165,6 @@ export const ListItemView = define('ListItem', ({ props, buildChild }) => {
       connector={list?.connector}
       marker={marker}
       start={(list?.index ?? 0) + 1}
-      variant="a2ui"
       items={[
         {
           children: children.length > 0 ? children : undefined,
@@ -204,7 +203,6 @@ export const EntityCardView = define('EntityCard', ({ props }) => {
       ratingCount={typeof props.ratingCount === 'number' ? props.ratingCount : undefined}
       subtitle={text(props.subtitle)}
       title={cell(props.title)}
-      variant="a2ui"
       actions={
         actions.length > 0
           ? (actions.map((action) => ({
@@ -251,7 +249,6 @@ export const FollowUpView = define('FollowUp', ({ props }) => {
     <FollowUp
       items={items as never}
       title={text(props.title)}
-      variant="a2ui"
       onFollowUp={
         canSend
           ? (message: string) => {
@@ -282,7 +279,6 @@ export const CitationView = define('Citation', ({ props }) => (
     source={text(props.source)}
     title={text(props.title)}
     url={safeUrl(props.url)}
-    variant="a2ui"
   />
 ));
 
@@ -320,7 +316,6 @@ export const SelectView = define('Select', ({ props }) => {
       showSearch={props.searchable === true}
       style={{ width: '100%' }}
       value={text(props.value)}
-      variant="a2ui"
       onChange={(value: unknown) => setValue?.(value)}
     />
   );
@@ -336,7 +331,6 @@ export const RadioGroupView = define('RadioGroup', ({ props }) => {
       label={text(props.label)}
       options={optionsOf(props.options, A2UI_LIST_LIMITS.RadioGroup.options)}
       value={text(props.value)}
-      variant="a2ui"
       optionVariant={
         OPTION_LOOKS.has(props.variant as string)
           ? (props.variant as 'list' | 'pills' | 'cards')
@@ -362,7 +356,6 @@ export const RadioView = define('Radio', ({ props }) => {
       disabled={props.disabled === true}
       options={[{ label: text(props.label) ?? value, value }]}
       value={props.value === true ? value : undefined}
-      variant="a2ui"
       onChange={() => setValue?.(true)}
     />
   );
@@ -377,7 +370,6 @@ export const SegmentedControlView = define('SegmentedControl', ({ props }) => {
       label={text(props.label)}
       options={optionsOf(props.options, A2UI_LIST_LIMITS.SegmentedControl.options)}
       value={text(props.value)}
-      variant="a2ui"
       onChange={(value: unknown) => setValue?.(value)}
     />
   );
@@ -391,7 +383,6 @@ export const TextAreaView = define('TextArea', ({ props }) => {
       label={text(props.label)}
       placeholder={text(props.placeholder)}
       value={text(props.value) ?? ''}
-      variant="a2ui"
       autoSize={
         props.autoResize === false
           ? false
@@ -409,7 +400,6 @@ export const SwitchView = define('Switch', ({ props }) => {
       checked={props.value === true}
       description={text(props.description)}
       label={text(props.label)}
-      variant="a2ui"
       onChange={(checked: boolean) => setValue?.(checked)}
     />
   );
@@ -422,7 +412,6 @@ export const ChipSelectView = define('ChipSelect', ({ props }) => {
       label={text(props.label)}
       options={optionsOf(props.options, A2UI_LIST_LIMITS.ChipSelect.options)}
       value={(Array.isArray(props.value) ? props.value : []).map(String)}
-      variant="a2ui"
       onChange={(value: string[]) => setValue?.(value)}
     />
   );
@@ -435,7 +424,6 @@ export const ButtonGroupView = define('ButtonGroup', ({ props }) => {
       label={text(props.label)}
       options={optionsOf(props.options, 8)}
       value={text(props.value)}
-      variant="a2ui"
       onChange={(value: string) => setValue?.(value)}
     />
   );
@@ -448,7 +436,6 @@ export const DatePickerView = define('DatePicker', ({ props }) => {
       label={text(props.label)}
       placeholder={text(props.placeholder)}
       value={text(props.value) as never}
-      variant="a2ui"
       onChange={(_: unknown, iso: unknown) => setValue?.(typeof iso === 'string' ? iso : undefined)}
     />
   );
@@ -462,7 +449,6 @@ export const ComboboxView = define('Combobox', ({ props }) => {
       options={optionsOf(props.options, A2UI_LIST_LIMITS.Combobox.options)}
       placeholder={text(props.placeholder)}
       value={text(props.value)}
-      variant="a2ui"
       onChange={(value: string) => setValue?.(value)}
     />
   );
@@ -471,7 +457,7 @@ export const ComboboxView = define('Combobox', ({ props }) => {
 // --- Overlays, loading, carousel -----------------------------------------------------------------
 
 export const TooltipView = define('Tooltip', ({ props, buildChild }) => (
-  <Tooltip title={text(props.content)} variant="a2ui">
+  <Tooltip title={text(props.content)}>
     <span style={{ display: 'inline-flex' }}>
       {typeof props.trigger === 'string' ? buildChild(props.trigger) : null}
     </span>
@@ -488,7 +474,6 @@ export const PopoverView = define('Popover', ({ props, buildChild }) => {
     <Popover
       content={<PopoverPart value="content">{content}</PopoverPart>}
       trigger={props.showOnHover === true ? 'hover' : 'click'}
-      variant="a2ui"
     >
       <span style={{ display: 'inline-flex' }}>
         <PopoverPart value="trigger">{trigger}</PopoverPart>
@@ -518,7 +503,6 @@ export const SkeletonView = define('Skeleton', ({ props }) => (
   <Skeleton
     lines={Number(props.lines) || undefined}
     type={(['text', 'card', 'chart'] as const).find((type) => type === props.variant)}
-    variant="a2ui"
   />
 ));
 
@@ -527,7 +511,6 @@ export const CarouselView = define('Carousel', ({ props, buildChild }) => (
     arrows={props.showArrows !== false}
     defaultIndex={Number(props.activeIndex) || 0}
     snap={(['none', 'proximity', 'mandatory'] as const).find((snap) => snap === props.snap)}
-    variant="a2ui"
   >
     {childrenOf(props.children, buildChild).slice(0, A2UI_LIST_LIMITS.Carousel.children)}
   </Carousel>
