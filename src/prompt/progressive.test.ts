@@ -22,7 +22,7 @@ const OFFICIAL_PLAYGROUND_PROMPT_SIZE = 48_083;
 describe('progressive prompt', () => {
   // The official prompt describes its 121 components in full; ours indexes 80-odd in one line each.
   it('always injects well under the official playground prompt', () => {
-    expect(getA2uiSystemPrompt().length).toBeLessThan(OFFICIAL_PLAYGROUND_PROMPT_SIZE * 0.55);
+    expect(getA2uiSystemPrompt().length).toBeLessThan(OFFICIAL_PLAYGROUND_PROMPT_SIZE * 0.56);
   });
 
   it('stays under the official full prompt for the basic catalog alone', () => {
@@ -32,11 +32,15 @@ describe('progressive prompt', () => {
   it('indexes every component and function in one line each, with their props', () => {
     const prompt = getA2uiSystemPrompt();
     expect(prompt).toMatch(/- LineChart\(title\?: string, subtitle\?: string/);
-    expect(prompt).toMatch(/- StatGroup\(items: \{label, value, delta\?, trend\?\}\[\]/);
+    expect(prompt).toMatch(/- StatGroup\(items: \{label, value, delta\?, trend\?: "up"\|"down"\|"flat"\}\[\]/);
     // Retired 1.x components and props kept for replay stay out of the index.
     expect(prompt).not.toMatch(/- Metrics\(/);
     expect(prompt).not.toMatch(/Avatar\([^)]*shape\?/);
     expect(prompt).toMatch(/- Tabs\(tabs: \{title, child\}\[\]/);
+    // A field of a list item that takes fixed values names them, or a model guesses "success".
+    expect(prompt).toMatch(
+      /- Timeline\(items: \{title, time\?, description\?, status\?: "done"\|"current"\|"upcoming", icon\?\}\[\]/,
+    );
     expect(prompt).toMatch(/- formatCurrency\(value, currency, decimals\?, grouping\?\) → string/);
   });
 

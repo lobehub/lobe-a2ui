@@ -26,12 +26,25 @@ const REF_TYPES: Record<string, string> = {
 const isDynamicRef = (schema: Json) =>
   typeof schema.$ref === 'string' && /\/(?:DataBinding|FunctionCall)$/.test(schema.$ref);
 
-/** One level of an object's shape, so `items` reads `{label, value, delta?}`, not `object`. */
+/** The values a field takes when it is a fixed set, through any binding alternatives. */
+const fixedValues = (schema: Json | undefined) => {
+  if (!schema) return;
+  const options = (schema.anyOf ?? schema.oneOf) as Json[] | undefined;
+  const concrete = options ? options.filter((option) => !isDynamicRef(option)) : [schema];
+  return concrete.length === 1 && Array.isArray(concrete[0].enum) ? typeOf(concrete[0]) : undefined;
+};
+
+/**
+ * One level of an object's shape, so `items` reads `{label, value, delta?}`, not `object`. A field
+ * with fixed values names them: models otherwise guess a tone such as "success" and the card fails.
+ */
 const shapeLine = (schema: Json) => {
   const required = new Set((schema.required as string[] | undefined) ?? []);
-  const keys = Object.keys(schema.properties as Json).map(
-    (key) => `${key}${required.has(key) ? '' : '?'}`,
-  );
+  const properties = schema.properties as Record<string, Json>;
+  const keys = Object.keys(properties).map((key) => {
+    const values = fixedValues(properties[key]);
+    return `${key}${required.has(key) ? '' : '?'}${values ? `: ${values}` : ''}`;
+  });
   return `{${keys.join(', ')}}`;
 };
 
