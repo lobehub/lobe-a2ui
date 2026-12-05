@@ -281,6 +281,7 @@ export const a2uiProductRules = (delivery: A2uiDelivery = A2UI_DEFAULT_DELIVERY)
 - Multi-series charts share one axis: combine only series of similar size. Percent values are 0-100 (12.4 means 12.4%) with format "percent", never fractions. Stat values are short numbers; put takeaways in KeyValueList, Callout or Markdown.
 - Subtitles describe the content ("Revenue grew 12% on EMEA renewals"), never the UI itself.
 - Link what has its own page: [label](https://…) in Text, a Link, a LinkCard, or an openUrl action on its Card.
+- One line can carry its own Markdown: \`code\`, **bold**, ~~strike~~ and [text](https://…) read inside table cells, list rows, key-value values, labels and captions, so a PR, an issue or a file name can be a link in place. A whole column of links is still format "link", which is shorter.
 - A display card needs no buttons: add one only for a real next step you can carry out when it is clicked.
 - Show only figures you were given or measured; when they are illustrative, end with a Caption saying so.
 - Write final copy: never "placeholder", "sample text" or "lorem", and no em dashes.`;

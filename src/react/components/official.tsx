@@ -3,6 +3,7 @@ import { Quote as QuoteIcon } from 'lucide-react';
 
 import { a2ui } from './a2ui';
 import { A2uiIcon } from './icon';
+import { inline } from './inline';
 import { childrenOf, define, safeUrl } from './shared';
 
 /**
@@ -33,13 +34,15 @@ export const HeadingView = define('Heading', ({ props }) => {
         }}
       >
         <h2 className={a2ui.heading} style={size}>
-          {String(props.text ?? '')}
+          {inline(String(props.text ?? ''))}
         </h2>
-        {props.eyebrow ? <span className={a2ui.label}>{String(props.eyebrow)}</span> : null}
+        {props.eyebrow ? (
+          <span className={a2ui.label}>{inline(String(props.eyebrow))}</span>
+        ) : null}
       </div>
       {props.subtitle ? (
         <p className={a2ui.muted} style={{ fontSize: 13, lineHeight: 1.625, margin: 0 }}>
-          {String(props.subtitle)}
+          {inline(String(props.subtitle))}
         </p>
       ) : null}
     </header>
@@ -59,13 +62,15 @@ export const SectionView = define('Section', ({ props, buildChild }) => (
         }}
       >
         <h3 className={a2ui.heading} style={{ fontSize: 15 }}>
-          {String(props.title ?? '')}
+          {inline(String(props.title ?? ''))}
         </h3>
-        {props.eyebrow ? <span className={a2ui.label}>{String(props.eyebrow)}</span> : null}
+        {props.eyebrow ? (
+          <span className={a2ui.label}>{inline(String(props.eyebrow))}</span>
+        ) : null}
       </div>
       {props.description ? (
         <p className={a2ui.muted} style={{ fontSize: 12.5, lineHeight: 1.625, margin: 0 }}>
-          {String(props.description)}
+          {inline(String(props.description))}
         </p>
       ) : null}
     </header>
@@ -95,7 +100,7 @@ export const TitleView = define('Title', ({ props }) => (
       textAlign: props.textAlign as never,
     }}
   >
-    {String(props.text ?? '')}
+    {inline(String(props.text ?? ''))}
   </div>
 ));
 
@@ -110,7 +115,7 @@ export const CaptionView = define('Caption', ({ props }) => (
       textAlign: props.textAlign as never,
     }}
   >
-    {String(props.text ?? '')}
+    {inline(String(props.text ?? ''))}
   </div>
 ));
 

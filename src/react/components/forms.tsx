@@ -26,6 +26,7 @@ import { useA2uiRecord } from '../record';
 import { a2ui } from './a2ui';
 import { useLucideIcon, useLucideResolver } from './icon';
 import { InFormContext } from './input';
+import { inline } from './inline';
 import { cell, childrenOf, define, rowsOf, safeUrl } from './shared';
 
 /**
@@ -93,11 +94,11 @@ const ListRows = ({
     typeof item === 'string'
       ? { key: index, label: item }
       : {
-          description: text(item.description),
+          description: item.description === undefined ? undefined : inline(String(item.description)),
           icon: iconOf(item.icon),
           key: index,
-          label: cell(item.label),
-          value: text(item.value),
+          label: inline(cell(item.label)),
+          value: item.value === undefined ? undefined : inline(String(item.value)),
         },
   );
   const rich = items.some((item) => typeof item === 'object' && item?.icon);
@@ -168,13 +169,14 @@ export const ListItemView = define('ListItem', ({ props, buildChild }) => {
       items={[
         {
           children: children.length > 0 ? children : undefined,
-          description: text(props.description),
+          description:
+            props.description === undefined ? undefined : inline(String(props.description)),
           disabled: props.disabled === true,
           icon,
           key: 0,
-          label: cell(props.label),
+          label: inline(cell(props.label)),
           marker: text(props.marker),
-          value: text(props.value),
+          value: props.value === undefined ? undefined : inline(String(props.value)),
         } as never,
       ]}
       onClick={pick ? () => pick() : undefined}

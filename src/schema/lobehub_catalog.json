@@ -283,7 +283,7 @@
     },
     "Caption": {
       "type": "object",
-      "description": "Small secondary text: a hint under a control, or a label in a Row. `text` can have inline markdown.",
+      "description": "Small secondary text: a hint under a control, or a label in a Row. `text` reads inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
       "properties": {
         "component": {
           "const": "Caption"
@@ -429,7 +429,7 @@
     },
     "Stat": {
       "type": "object",
-      "description": "One numeric KPI: label, short value (number or <10 chars like '$84k'), optional delta (e.g. '+4.2%'), caption. Not for sentences.",
+      "description": "One numeric KPI: label, short value (number or <10 chars like '$84k'), optional delta (e.g. '+4.2%'), caption. Not for sentences. Label, delta and caption read inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
       "properties": {
         "component": {
           "const": "Stat"
@@ -714,7 +714,7 @@
     },
     "DataTable": {
       "type": "object",
-      "description": "Sortable, filterable table (TanStack Table) whose \"link\" cells open a PR, branch, issue or other https page in a new tab. Columns are [{key,label,format?}]; rows are objects keyed by column key. A link cell is {text, href}, or a plain string whose text is also its target; href must be https, and a cell without a valid one reads as plain text. Use link when a PR number, branch or issue needs its own target; do not use it to make a whole row clickable, as there is no row-level link.",
+      "description": "Sortable, filterable table (TanStack Table) whose \"link\" cells open a PR, branch, issue or other https page in a new tab. Columns are [{key,label,format?}]; rows are objects keyed by column key. A link cell is {text, href}, or a plain string whose text is also its target; href must be https, and a cell without a valid one reads as plain text. Use link when a PR number, branch or issue needs its own target; do not use it to make a whole row clickable, as there is no row-level link. Text cells and column labels read inline Markdown (`code`, **bold**, ~~strike~~, [text](https://…)), so a PR, a file name or a link can sit inside a cell without a link format.",
       "properties": {
         "component": {
           "const": "DataTable"
@@ -768,7 +768,7 @@
                         ]
                       },
                       "format": {
-                        "description": "How the cells read: text (default), number, currency, percent, badge, date, or link (each cell is {text, href} or a string, and opens in a new tab; href must be https, otherwise the cell is text).",
+                        "description": "How the cells read: text (default), number, currency, percent, badge, date, or link (each cell is {text, href} or a string, and opens in a new tab; href must be https, otherwise the cell is text). A text cell reads inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
                         "anyOf": [
                           {
                             "type": "string",
@@ -893,7 +893,7 @@
     },
     "KeyValueList": {
       "type": "object",
-      "description": "Label/value rows, e.g. specs or order details.",
+      "description": "Label/value rows, e.g. specs or order details. Label, value and hint read inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
       "properties": {
         "component": {
           "const": "KeyValueList"
@@ -998,7 +998,7 @@
     },
     "Timeline": {
       "type": "object",
-      "description": "Vertical timeline of dated events or steps with status.",
+      "description": "Vertical timeline of dated events or steps with status. Title, time and description read inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
       "properties": {
         "component": {
           "const": "Timeline"
@@ -4585,7 +4585,7 @@
     },
     "ListItem": {
       "type": "object",
-      "description": "An item of a List, with a label, a value on the right, a description, an icon and children. With an \"action\", the user can pick it.",
+      "description": "An item of a List, with a label, a value on the right, a description, an icon and children. With an \"action\", the user can pick it. Label, value and description read inline Markdown: `code`, **bold**, ~~strike~~ and [text](https://…).",
       "properties": {
         "component": {
           "const": "ListItem"

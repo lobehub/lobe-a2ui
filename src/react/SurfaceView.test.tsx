@@ -461,6 +461,46 @@ describe('DataTable link cells', () => {
   });
 });
 
+describe('DataTable inline markdown cells', () => {
+  const table = () => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            {
+              columns: [
+                { key: 'pr', label: 'PR' },
+                { key: 'title', label: 'Title' },
+              ],
+              component: 'DataTable',
+              id: 'root',
+              rows: [
+                {
+                  pr: '[lobot#453](https://github.com/lobehub/lobehub/pull/453)',
+                  title: 'Fix **tool timer** with `createdAt`',
+                },
+              ],
+            },
+          ],
+          surfaceId: 'table',
+        },
+        version: '1.0',
+      },
+    ]);
+    if (!result.ok) throw new Error(result.errors.join());
+    return result.record;
+  };
+
+  it('draws markdown written in a plain cell as inline text', async () => {
+    const { container } = render(<SurfaceView record={table()} />, { wrapper });
+
+    const cell = await screen.findByRole('link', { name: 'lobot#453' });
+    expect(cell.getAttribute('href')).toBe('https://github.com/lobehub/lobehub/pull/453');
+    expect(container.querySelector('tbody strong')?.textContent).toBe('tool timer');
+    expect(container.querySelector('tbody code')?.textContent).toBe('createdAt');
+  });
+});
+
 describe('locale', () => {
   it('resolves language tags to built-in labels', () => {
     expect(resolveA2uiLocale('zh-CN')).toBe('zh-CN');
