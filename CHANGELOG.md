@@ -2,6 +2,16 @@
 
 # Changelog
 
+# [1.6.0](https://github.com/lobehub/lobe-a2ui/compare/v1.5.0...v1.6.0) (2026-12-05)
+
+### ✨ Features
+
+- **react**: Read inline markdown in one-line text slots, closes [#12](https://github.com/lobehub/lobe-a2ui/issues/12) [lobot#453](https://github.com/lobot/issues/453) ([6c949e9](https://github.com/lobehub/lobe-a2ui/commit/6c949e9))
+
+### 📝 Documentation
+
+- **prompt**: Describe the DataTable link format and ship a link example, closes [#11](https://github.com/lobehub/lobe-a2ui/issues/11) ([d5e2aaa](https://github.com/lobehub/lobe-a2ui/commit/d5e2aaa))
+
 # [1.5.0](https://github.com/lobehub/lobe-a2ui/compare/v1.4.2...v1.5.0) (2026-12-04)
 
 ### ✨ Features
