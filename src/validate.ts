@@ -38,6 +38,14 @@ const parseOperations = (raw: unknown): unknown => {
   }
 };
 
+/** Every other titled component calls its title `title`, so models write a Heading's text there too. */
+const headingText = (component: unknown) => {
+  if (!isRecord(component) || component.component !== 'Heading') return component;
+  if (component.text !== undefined || component.title === undefined) return component;
+  const { title, ...rest } = component;
+  return { ...rest, text: title };
+};
+
 /**
  * Every operation in the current version, on this catalog, for one surface. A `createSurface`
  * that carries its components and data model inline (A2UI 1.0 allows both) is split into the
@@ -70,6 +78,11 @@ export const normalizeOperations = (
       });
     return split;
   });
+  for (const operation of normalized) {
+    const update = operation.updateComponents;
+    if (isRecord(update) && Array.isArray(update.components))
+      operation.updateComponents = { ...update, components: update.components.map(headingText) };
+  }
   // A model often starts at updateComponents; the surface it means is implied.
   if (!normalized.some((operation) => isRecord(operation.createSurface)))
     normalized.unshift({
