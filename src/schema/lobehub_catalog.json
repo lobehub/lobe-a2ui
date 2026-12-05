@@ -2286,6 +2286,19 @@
             }
           ]
         },
+        "curve": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "common_types.json#/$defs/FunctionCall"
+            }
+          ]
+        },
         "stacked": {
           "anyOf": [
             {

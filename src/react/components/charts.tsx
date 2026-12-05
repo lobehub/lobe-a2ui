@@ -56,6 +56,8 @@ const widen = (data: unknown, max: number, x = 'x', y = 'y') => {
   return { categories: series, rows: [...byX.values()] };
 };
 
+const curveOf = (curve: unknown) => (curve === false || curve === 'linear' ? 'linear' : 'monotone');
+
 /** What every chart shares: its header, number format and height. */
 const common = (props: Record<string, unknown>) => ({
   format: formatOf(props.format),
@@ -72,7 +74,7 @@ export const LineChartView = define('LineChart', ({ props }) => {
     <LineChart
       {...common(props)}
       categories={categories}
-      curveType={props.curve === 'linear' ? 'linear' : 'monotone'}
+      curveType={curveOf(props.curve)}
       data={rows}
       index="__x"
     />
@@ -85,6 +87,7 @@ export const AreaChartView = define('AreaChart', ({ props }) => {
     <AreaChart
       {...common(props)}
       categories={categories}
+      curveType={curveOf(props.curve)}
       data={rows}
       index="__x"
       stack={props.stacked !== false && categories.length > 1}

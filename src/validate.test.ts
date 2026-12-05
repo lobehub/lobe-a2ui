@@ -80,6 +80,55 @@ describe('validateSurface', () => {
     expect(result.record.title).toBe('Hello');
   });
 
+  it('reads a Heading written with title instead of text as its text', () => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            { children: ['h'], component: 'Column', id: 'root' },
+            { component: 'Heading', id: 'h', subtitle: 'Shanghai', title: 'Cafés for kids' },
+          ],
+          surfaceId: 's',
+        },
+        version: '1.0',
+      },
+    ]);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const components = (result.record.operations.at(-1)!.updateComponents as { components: unknown[] })
+      .components;
+    expect(components[1]).toEqual({
+      component: 'Heading',
+      id: 'h',
+      subtitle: 'Shanghai',
+      text: 'Cafés for kids',
+    });
+    expect(result.record.title).toBe('Cafés for kids');
+  });
+
+  it('draws an AreaChart with a curve like a LineChart', () => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            {
+              component: 'AreaChart',
+              curve: true,
+              data: [
+                { x: '2023', y: 126 },
+                { x: '2024', y: 135 },
+              ],
+              id: 'root',
+            },
+          ],
+          surfaceId: 's',
+        },
+        version: '1.0',
+      },
+    ]);
+    expect(result.ok).toBe(true);
+  });
+
   it('hands back errors the Agent can act on', () => {
     const unknown = validateSurface([
       {
