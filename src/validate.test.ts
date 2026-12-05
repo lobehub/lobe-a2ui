@@ -106,6 +106,29 @@ describe('validateSurface', () => {
     expect(result.record.title).toBe('Cafés for kids');
   });
 
+  it('draws an AreaChart with a curve like a LineChart', () => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            {
+              component: 'AreaChart',
+              curve: true,
+              data: [
+                { x: '2023', y: 126 },
+                { x: '2024', y: 135 },
+              ],
+              id: 'root',
+            },
+          ],
+          surfaceId: 's',
+        },
+        version: '1.0',
+      },
+    ]);
+    expect(result.ok).toBe(true);
+  });
+
   it('hands back errors the Agent can act on', () => {
     const unknown = validateSurface([
       {
