@@ -139,7 +139,6 @@ type MetricInput = {
 
 export const MetricsView = define('Metrics', ({ props }) => (
   <MetricStrip
-    variant="a2ui"
     items={rowsOf<MetricInput>(props.items, A2UI_LIST_LIMITS.Metrics.items).map((item) => ({
       delta: item.delta === undefined ? undefined : inline(String(item.delta)),
       direction: item.direction,
@@ -168,7 +167,6 @@ export const TableView = define('Table', ({ props }) => {
       pagination={false}
       rowKey={(_, index) => String(index)}
       title={title ? () => inline(title) : undefined}
-      variant="a2ui"
       columns={columns.map((column) => ({
         align: column.align === 'end' ? 'right' : column.align === 'center' ? 'center' : undefined,
         dataIndex: column.key,
@@ -184,7 +182,6 @@ export const KeyValueView = define('KeyValue', ({ props }) => (
   <Descriptions
     column={props.columns ?? 1}
     title={props.title ? String(props.title) : undefined}
-    variant="a2ui"
     items={rowsOf<{ label?: unknown; value?: unknown }>(
       props.items,
       A2UI_LIST_LIMITS.KeyValue.items,
@@ -208,7 +205,6 @@ type StepInput = { detail?: unknown; meta?: unknown; status?: string; title?: un
 export const StepsView = define('Steps', ({ props }) => (
   <Steps
     orientation="vertical"
-    variant="a2ui"
     items={rowsOf<StepInput>(props.items, A2UI_LIST_LIMITS.Steps.items).map((item, index) => ({
       description: item.detail ? inline(cell(item.detail)) : undefined,
       key: index,
@@ -224,7 +220,6 @@ export const StatisticView = define('Statistic', ({ props }) => (
     hint={props.caption ? inline(String(props.caption)) : undefined}
     label={inline(String(props.label ?? ''))}
     valueTone={props.tone === 'error' ? 'danger' : props.tone === 'warning' ? 'warning' : undefined}
-    variant="a2ui"
     value={inline(
       `${props.prefix ? String(props.prefix) : ''}${String(props.value ?? '')}${props.suffix ? ` ${String(props.suffix)}` : ''}`,
     )}
@@ -235,7 +230,6 @@ export const TagView = define('Tag', ({ props }) => (
   <span style={{ display: 'inline-flex' }}>
     <Tag
       color={props.color === 'default' ? undefined : props.color}
-      variant="a2ui"
       icon={
         props.icon ? (
           <A2uiIcon color="currentColor" name={String(props.icon)} size={12} />
@@ -248,7 +242,7 @@ export const TagView = define('Tag', ({ props }) => (
 ));
 
 export const CodeView = define('Code', ({ props }) => (
-  <Highlighter copyable language={String(props.language ?? 'txt')} variant="a2ui">
+  <Highlighter copyable language={String(props.language ?? 'txt')}>
     {String(props.code ?? '')}
   </Highlighter>
 ));

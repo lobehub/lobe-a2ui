@@ -66,7 +66,6 @@ export const StatView = define('Stat', ({ props }) => {
       label={inline(text(props.label) ?? '')}
       mark={icon}
       value={text(props.value) ?? ''}
-      variant="a2ui"
       valueTone={
         props.tone === 'negative' ? 'danger' : props.tone === 'warning' ? 'warning' : undefined
       }
@@ -76,7 +75,6 @@ export const StatView = define('Stat', ({ props }) => {
 
 export const StatGroupView = define('StatGroup', ({ props }) => (
   <MetricStrip
-    variant="a2ui"
     items={rowsOf<Row>(props.items, A2UI_LIST_LIMITS.StatGroup.items).map((item) => ({
       delta: item.delta === undefined ? undefined : inline(String(item.delta)),
       direction: directionOf(item.trend),
@@ -108,7 +106,7 @@ const badgeTone = (value: string) =>
   STATUS_TONE.find(([pattern]) => pattern.test(value.trim()))?.[1] ?? 'purple';
 
 const badge = (value: string, color?: string) => (
-  <Tag color={color ?? badgeTone(value)} shape="round" size="small" variant="a2ui">
+  <Tag color={color ?? badgeTone(value)} shape="round" size="small">
     {value}
   </Tag>
 );
@@ -163,7 +161,6 @@ export const DataTableView = define('DataTable', ({ props }) => {
       rowKey={(_, index) => String(index)}
       searchable={props.searchable === true}
       title={title ? () => inline(title) : undefined}
-      variant="a2ui"
       columns={columns.map((column) => {
         const numeric = isNumberFormat(column.format);
         return {
@@ -201,7 +198,6 @@ export const KeyValueListView = define('KeyValueList', ({ props }) => (
   <Descriptions
     column={Number(props.columns) || 1}
     title={text(props.title)}
-    variant="a2ui"
     items={rowsOf<Row>(props.items, A2UI_LIST_LIMITS.KeyValueList.items).map((item, index) => ({
       children: inline(cell(item.value)),
       hint: text(item.hint) === undefined ? undefined : inline(String(item.hint)),
@@ -216,7 +212,6 @@ const STEP_STATUS = { current: 'process', done: 'finish', upcoming: 'wait' } as 
 export const TimelineView = define('Timeline', ({ props }) => (
   <Steps
     orientation="vertical"
-    variant="a2ui"
     items={rowsOf<Row>(props.items, A2UI_LIST_LIMITS.Timeline.items).map((item, index) => ({
       description: item.description === undefined ? undefined : inline(String(item.description)),
       key: index,
@@ -234,7 +229,6 @@ export const AgendaView = define('Agenda', ({ props }) => {
       days={rowsOf<Row>(props.days, A2UI_LIST_LIMITS.Agenda.days) as never}
       locale={locale}
       title={text(props.title)}
-      variant="a2ui"
     />
   );
 });
@@ -244,7 +238,6 @@ export const ComparisonTableView = define('ComparisonTable', ({ props }) => (
     highlight={typeof props.highlight === 'number' ? props.highlight : undefined}
     options={(Array.isArray(props.options) ? props.options : []).map(String).slice(0, 5)}
     title={props.title === undefined ? undefined : inline(String(props.title))}
-    variant="a2ui"
     rows={
       rowsOf<Row>(props.rows, A2UI_LIST_LIMITS.ComparisonTable.rows).map((row) => ({
         ...row,
@@ -280,7 +273,6 @@ export const ProgressView = define('Progress', ({ props }) => (
     percent={percentOf(props)}
     status={PROGRESS_STATUS[props.tone as string] ?? 'normal'}
     type={props.variant === 'circle' ? 'circle' : 'line'}
-    variant="a2ui"
   />
 ));
 
@@ -293,7 +285,6 @@ export const RadialProgressView = define('RadialProgress', ({ props }) => {
       percent={percentOf(props)}
       status={PROGRESS_STATUS[props.tone as string] ?? 'normal'}
       type="circle"
-      variant="a2ui"
     />
   );
 });
@@ -305,7 +296,6 @@ export const RatingView = define('Rating', ({ props }) => (
     label={props.label === undefined ? undefined : inline(String(props.label))}
     reviewCount={typeof props.count === 'number' ? props.count : undefined}
     value={Math.max(0, Math.min(5, Number(props.value ?? 0)))}
-    variant="a2ui"
   />
 ));
 
@@ -315,7 +305,6 @@ export const AvatarGroupView = define('AvatarGroup', ({ props }) => (
   <AvatarGroup
     label={props.label === undefined ? undefined : inline(String(props.label))}
     max={Number(props.max) || 5}
-    variant="a2ui"
     items={rowsOf<Person>(props.people, A2UI_LIST_LIMITS.AvatarGroup.people).map((person) => ({
       avatar: text(person.image),
       key: cell(person.name),
@@ -381,7 +370,7 @@ export const TagListView = define('TagList', ({ props }) => {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minWidth: 0 }}>
       {tags.map((tag) => (
-        <Tag color={color} key={tag} variant="a2ui">
+        <Tag color={color} key={tag}>
           {tag}
         </Tag>
       ))}
@@ -395,7 +384,6 @@ export const BadgeView = define('Badge', ({ props }) => (
       color={TONE_COLOR[(props.color as string) ?? 'secondary']}
       shape="round"
       size={props.size === 'lg' ? 'middle' : 'small'}
-      variant="a2ui"
     >
       {text(props.label) ?? ''}
     </Tag>
@@ -411,7 +399,6 @@ export const AlertView = define('Alert', ({ props }) => (
     description={props.message === undefined ? undefined : inline(String(props.message))}
     title={props.title === undefined ? undefined : inline(String(props.title))}
     type={ALERT_TYPE.has(props.tone as string) ? (props.tone as never) : 'info'}
-    variant="a2ui"
   />
 ));
 
@@ -423,7 +410,6 @@ export const CalloutView = define('Callout', ({ props }) => {
         description={props.body === undefined ? undefined : inline(String(props.body))}
         title={props.title === undefined ? undefined : inline(String(props.title))}
         type={ALERT_TYPE.has(props.level as string) ? (props.level as never) : 'info'}
-        variant="a2ui"
       />
     );
   const onAction =
@@ -432,7 +418,7 @@ export const CalloutView = define('Callout', ({ props }) => {
     <Alert
       description={props.text === undefined ? undefined : inline(String(props.text))}
       title={props.title === undefined ? undefined : inline(String(props.title))}
-      variant="a2ui-callout"
+      variant="callout"
       action={
         props.actionLabel && onAction
           ? { label: String(props.actionLabel), onClick: onAction }
@@ -451,7 +437,6 @@ export const EmptyStateView = define('EmptyState', ({ props }) => {
       description={props.description === undefined ? undefined : inline(String(props.description))}
       icon={icon}
       title={props.title === undefined ? undefined : inline(String(props.title))}
-      variant="a2ui"
       action={
         props.actionLabel && onAction
           ? { label: String(props.actionLabel), onClick: onAction }
@@ -462,12 +447,7 @@ export const EmptyStateView = define('EmptyState', ({ props }) => {
 });
 
 export const CodeBlockView = define('CodeBlock', ({ props }) => (
-  <Highlighter
-    copyable
-    fileName={text(props.filename)}
-    language={text(props.language) ?? 'txt'}
-    variant="a2ui"
-  >
+  <Highlighter copyable fileName={text(props.filename)} language={text(props.language) ?? 'txt'}>
     {String(props.code ?? '')}
   </Highlighter>
 ));
@@ -480,7 +460,6 @@ export const AccordionView = define('Accordion', ({ props, buildChild }) => {
     <Accordion
       defaultValue={props.multiple ? [] : ['0']}
       multiple={props.multiple === true}
-      variant="a2ui"
       items={items.map((item, index) => ({
         children: (
           <>
@@ -500,7 +479,6 @@ export const SectionView = define('Section', ({ props, buildChild }) => (
     desc={props.description === undefined ? undefined : inline(String(props.description))}
     eyebrow={props.eyebrow === undefined ? undefined : inline(String(props.eyebrow))}
     title={props.title === undefined ? undefined : inline(String(props.title))}
-    variant="a2ui"
   >
     {childrenOf(props.children, buildChild)}
   </Section>
@@ -529,20 +507,16 @@ const passProps = <P,>(props: Record<string, unknown>) => {
 };
 
 export const WeatherCardView = define('WeatherCard', ({ props }) => (
-  <WeatherCard {...passProps<WeatherCardProps>(props)} variant="a2ui" />
+  <WeatherCard {...passProps<WeatherCardProps>(props)} />
 ));
 
 export const ProfileCardView = define('ProfileCard', ({ props }) => (
-  <ProfileCard
-    {...passProps<ProfileCardProps>(props)}
-    avatar={media(props.avatar)}
-    variant="a2ui"
-  />
+  <ProfileCard {...passProps<ProfileCardProps>(props)} avatar={media(props.avatar)} />
 ));
 
 export const ReceiptCardView = define('ReceiptCard', ({ props }) => {
   const locale = useA2uiHost()?.locale;
-  return <ReceiptCard {...passProps<ReceiptCardProps>(props)} locale={locale} variant="a2ui" />;
+  return <ReceiptCard {...passProps<ReceiptCardProps>(props)} locale={locale} />;
 });
 
 export const EventCardView = define('EventCard', ({ props }) => {
@@ -552,21 +526,19 @@ export const EventCardView = define('EventCard', ({ props }) => {
       {...passProps<EventCardProps>(props)}
       image={media(props.image)}
       locale={locale}
-      variant="a2ui"
       onAction={actionOf(props.onAction)}
     />
   );
 });
 
 export const RecipeCardView = define('RecipeCard', ({ props }) => (
-  <RecipeCard {...passProps<RecipeCardProps>(props)} image={media(props.image)} variant="a2ui" />
+  <RecipeCard {...passProps<RecipeCardProps>(props)} image={media(props.image)} />
 ));
 
 export const ImageGalleryView = define('ImageGallery', ({ props }) => (
   <ImageGallery
     columns={Number(props.columns) || undefined}
     images={mediaList(props.images, A2UI_LIST_LIMITS.ImageGallery.images) as never}
-    variant="a2ui"
   />
 ));
 
@@ -574,16 +546,15 @@ export const ImageGridView = define('ImageGrid', ({ props }) => (
   <ImageGrid
     {...passProps<ImageGridProps>(props)}
     images={mediaList(props.images, A2UI_LIST_LIMITS.ImageGrid.images) as never}
-    variant="a2ui"
   />
 ));
 
 export const VideoEmbedView = define('VideoEmbed', ({ props }) => {
   const url = media(props.url);
   if (!url) return null;
-  return <VideoEmbed title={text(props.title)} url={url} variant="a2ui" />;
+  return <VideoEmbed title={text(props.title)} url={url} />;
 });
 
 export const MathView = define('Math', ({ props }) => (
-  <MathFormula block={props.block !== false} value={String(props.value ?? '')} variant="a2ui" />
+  <MathFormula block={props.block !== false} value={String(props.value ?? '')} />
 ));

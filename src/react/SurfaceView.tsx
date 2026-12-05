@@ -2,6 +2,7 @@ import { A2uiSurface } from '@a2ui/react';
 import { MessageProcessor } from '@a2ui/web_core';
 import { Catalog } from '@a2ui/web_core/v1_0';
 import { createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
+import { A2uiScope } from '@lobehub/ui/a2ui';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { A2UI_CATALOG_ID, A2UI_VERSION } from '../constants';
@@ -89,9 +90,11 @@ export const SurfaceView = memo<SurfaceViewProps>(({ record, state, onAction }) 
         className={cx(a2ui.floor, hasSeveralPanels(surface.componentsModel) && a2ui.dots)}
         data-a2ui="floor"
       >
-        <A2uiRecordContext value={record}>
-          <A2uiSurface surface={surface as never} />
-        </A2uiRecordContext>
+        <A2uiScope>
+          <A2uiRecordContext value={record}>
+            <A2uiSurface surface={surface as never} />
+          </A2uiRecordContext>
+        </A2uiScope>
       </div>
     </div>
   );

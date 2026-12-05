@@ -62,7 +62,6 @@ export const TextFieldView = define('TextField', ({ props }) => {
           label={labelOf(props.label)}
           placeholder={placeholder}
           value={value}
-          variant="a2ui"
           onChange={(event) => onChange(event.target.value)}
         />
       ) : (
@@ -71,7 +70,6 @@ export const TextFieldView = define('TextField', ({ props }) => {
           label={labelOf(props.label)}
           placeholder={placeholder}
           value={value}
-          variant="a2ui"
           type={
             props.variant === 'obscured'
               ? 'password'
@@ -89,11 +87,7 @@ export const TextFieldView = define('TextField', ({ props }) => {
 
 export const CheckBoxView = define('CheckBox', ({ props }) => (
   <Flexbox gap={4}>
-    <Checkbox
-      checked={!!props.value}
-      variant="a2ui"
-      onChange={(checked) => props.setValue?.(!!checked)}
-    >
+    <Checkbox checked={!!props.value} onChange={(checked) => props.setValue?.(!!checked)}>
       {String(props.label ?? '')}
     </Checkbox>
     <Errors errors={props.validationErrors} />
@@ -124,7 +118,6 @@ export const ChoicePickerView = define('ChoicePicker', ({ props }) => {
         label={label}
         options={options}
         value={selected[0]}
-        variant="a2ui"
         onChange={(value: string) => props.setValue?.([value])}
       />
     ) : (
@@ -132,7 +125,6 @@ export const ChoicePickerView = define('ChoicePicker', ({ props }) => {
         label={label}
         options={options}
         value={selected[0]}
-        variant="a2ui"
         onChange={(value: unknown) => props.setValue?.([String(value)])}
       />
     )
@@ -141,7 +133,6 @@ export const ChoicePickerView = define('ChoicePicker', ({ props }) => {
       label={label}
       options={options}
       value={selected}
-      variant="a2ui"
       onChange={(value: string[]) => props.setValue?.(value)}
     />
   ) : (
@@ -150,7 +141,6 @@ export const ChoicePickerView = define('ChoicePicker', ({ props }) => {
         <Checkbox
           checked={selected.includes(option.value)}
           key={option.value}
-          variant="a2ui"
           onChange={() =>
             props.setValue?.(
               selected.includes(option.value)
@@ -172,7 +162,6 @@ export const ChoicePickerView = define('ChoicePicker', ({ props }) => {
           allowClear
           placeholder={labels.filter}
           value={query}
-          variant="a2ui"
           onChange={(event) => setQuery(event.target.value)}
         />
       ) : null}
@@ -201,7 +190,6 @@ export const SliderView = define('Slider', ({ props }) => {
         step={step}
         unit={props.unit ? String(props.unit) : undefined}
         value={Number(props.value ?? min)}
-        variant="a2ui"
         onChange={(value) => props.setValue?.(Number(value))}
       />
       <Errors errors={props.validationErrors} />
@@ -239,7 +227,6 @@ export const DateTimeInputView = define('DateTimeInput', ({ props }) => {
         <DatePicker
           label={labelOf(props.label)}
           value={toInput(String(props.value ?? ''), 'date') as never}
-          variant="a2ui"
           onChange={(_: unknown, iso: unknown) =>
             props.setValue?.(typeof iso === 'string' ? iso : '')
           }
@@ -255,7 +242,6 @@ export const DateTimeInputView = define('DateTimeInput', ({ props }) => {
         min={props.min ? toInput(String(props.min), type) : undefined}
         type={type}
         value={toInput(String(props.value ?? ''), type)}
-        variant="a2ui"
         onChange={(event) => props.setValue?.(fromInput(event.target.value, type))}
       />
       <Errors errors={props.validationErrors} />
