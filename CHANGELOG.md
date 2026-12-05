@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.7.1](https://github.com/lobehub/lobe-a2ui/compare/v1.7.0...v1.7.1) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+- **deps**: Require @lobehub/ui 6.29 for @lobehub/ui/a2ui ([8a06021](https://github.com/lobehub/lobe-a2ui/commit/8a06021))
+
 # [1.7.0](https://github.com/lobehub/lobe-a2ui/compare/v1.6.0...v1.7.0) (2026-12-05)
 
 ### ✨ Features
