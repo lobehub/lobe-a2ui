@@ -12,6 +12,7 @@ import { dataModelOf, resolve, surfaceText, surfaceTitle } from './fallback';
 import { iconError } from './icons';
 import { getSchemaCatalog } from './schemaCatalog';
 import type { A2uiOperation, A2uiSurfaceRecord } from './types';
+import { dropUnknownProps } from './unknownProps';
 import { isHttpsUrl } from './url';
 
 export { getSchemaCatalog } from './schemaCatalog';
@@ -24,7 +25,13 @@ export const A2UI_LIMITS = { bytes: 64 * 1024, components: 200, operations: 50 }
 const LEGACY_VERSIONS = new Set(['v1.0', 'v1', '1']);
 
 export type ValidateSurfaceResult =
-  { errors: string[]; ok: false } | { ok: true; record: A2uiSurfaceRecord };
+  | { errors: string[]; ok: false }
+  | {
+      ok: true;
+      record: A2uiSurfaceRecord;
+      /** Props the catalog doesn't know, dropped from the record instead of failing the card. */
+      warnings?: string[];
+    };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -228,7 +235,7 @@ export const validateSurface = (
       ok: false,
     };
   const surfaceId = [...ids][0] ?? 'main';
-  const operations = normalizeOperations(parsed, surfaceId);
+  const { dropped, operations } = dropUnknownProps(normalizeOperations(parsed, surfaceId));
 
   const errors: string[] = [];
   const components = componentsOf(operations);
@@ -283,6 +290,7 @@ export const validateSurface = (
   const title = surfaceTitle(operations);
   return {
     ok: true,
+    ...(dropped.length > 0 && { warnings: dropped.map((prop) => `Ignored unknown prop ${prop}`) }),
     record: {
       catalogId: A2UI_CATALOG_ID,
       fallback: title ?? surfaceText(operations, 120),

@@ -238,6 +238,45 @@ describe('official A2UI basic catalog', () => {
   );
 });
 
+describe('unknown props', () => {
+  const draw = (components: Record<string, unknown>[]) =>
+    validateSurface([{ updateComponents: { components, surfaceId: 's' }, version: '1.0' }]);
+
+  it('drops a prop the component never had instead of failing the card', () => {
+    const result = draw([
+      { children: ['tip', 'todo'], component: 'Column', id: 'root' },
+      { component: 'Callout', id: 'tip', text: 'All clear', title: 'Quiet day', tone: 'info' },
+      { component: 'List', id: 'todo', items: [{ label: 'Ship' }], title: 'Next' },
+    ]);
+    expect(result.ok ? [] : result.errors).toEqual([]);
+    if (!result.ok) return;
+    const components = result.record.operations.flatMap(
+      (operation) => (operation.updateComponents as any)?.components ?? [],
+    );
+    expect(components.find((c: any) => c.id === 'tip')).toEqual({
+      component: 'Callout',
+      id: 'tip',
+      text: 'All clear',
+      title: 'Quiet day',
+    });
+    expect(components.find((c: any) => c.id === 'todo')).not.toHaveProperty('title');
+    expect(result.warnings).toEqual([
+      'Ignored unknown prop Callout tip: tone',
+      'Ignored unknown prop List todo: title',
+    ]);
+  });
+
+  it('keeps the envelope and still fails a wrong value for a known prop', () => {
+    const kept = draw([
+      { accessibility: { label: 'Hi' }, component: 'Text', id: 'root', text: 'Hi' },
+    ]);
+    expect(kept.ok && kept.warnings).toBeFalsy();
+
+    const wrong = draw([{ component: 'Text', extra: 1, id: 'root', text: 5 }]);
+    expect(wrong.ok).toBe(false);
+  });
+});
+
 describe('LobeHub extensions and safety', () => {
   const surface = (components: Record<string, unknown>[], value?: Record<string, unknown>) =>
     validateSurface([
@@ -277,7 +316,10 @@ describe('LobeHub extensions and safety', () => {
     const bogus = surface([
       { component: 'StatGroup', id: 'root', items: [{ bogus: 1, label: 'a', value: '1' }] },
     ]);
-    expect(bogus.ok).toBe(false);
+    // An unknown key is dropped, nested ones included; wrong values still fail.
+    expect(bogus.ok && bogus.warnings).toEqual([
+      'Ignored unknown prop StatGroup root: items.0.bogus',
+    ]);
     const grid = surface([{ children: ['a'], columns: 6, component: 'Grid', id: 'root' }]);
     expect(grid.ok).toBe(false);
     const items = surface([{ component: 'Items', id: 'root', items: [], title: 'x' }]);
@@ -354,7 +396,7 @@ describe('LobeHub extensions and safety', () => {
     const unbundled = surface([{ component: 'Icon', id: 'root', name: 'lucide:a-arrow-down' }]);
     expect(!unbundled.ok && unbundled.errors[0]).toMatch(/in the card set/);
     const extra = surface([{ component: 'Icon', id: 'root', name: 'home', set: 'lucide' }]);
-    expect(extra.ok).toBe(false);
+    expect(extra.ok && extra.warnings).toEqual(['Ignored unknown prop Icon root: set']);
     const svg = surface([
       { component: 'Icon', id: 'root', name: { svgPath: 'M0 0"/><script>alert(1)</script>' } },
     ]);
