@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.7.2](https://github.com/lobehub/lobe-a2ui/compare/v1.7.1...v1.7.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+- **validate**: Drop unknown component props instead of failing the card, closes [#16](https://github.com/lobehub/lobe-a2ui/issues/16) ([e9417dd](https://github.com/lobehub/lobe-a2ui/commit/e9417dd))
+
 ## [1.7.1](https://github.com/lobehub/lobe-a2ui/compare/v1.7.0...v1.7.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
