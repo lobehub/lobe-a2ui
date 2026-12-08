@@ -2,6 +2,12 @@
 
 # Changelog
 
+# [1.8.0](https://github.com/lobehub/lobe-a2ui/compare/v1.7.3...v1.8.0) (2026-12-08)
+
+### ✨ Features
+
+- **presentation**: Let a surface ask for the whole content area, closes [#17](https://github.com/lobehub/lobe-a2ui/issues/17) ([d19f852](https://github.com/lobehub/lobe-a2ui/commit/d19f852))
+
 ## [1.7.3](https://github.com/lobehub/lobe-a2ui/compare/v1.7.2...v1.7.3) (2026-12-08)
 
 ### 🐛 Bug Fixes
