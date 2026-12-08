@@ -403,6 +403,37 @@ describe('LobeHub extensions and safety', () => {
     expect(!svg.ok && svg.errors).toContain('Icon root: svgPath is not path data');
   });
 
+  it('stores how much room a surface asked for, and keeps it off the messages a renderer replays', () => {
+    const ask = (presentation?: unknown) => [
+      {
+        createSurface: {
+          catalogId: 'x',
+          ...(presentation === undefined ? {} : { presentation }),
+          surfaceId: 'room',
+        },
+        version: '1.0',
+      },
+      {
+        updateComponents: {
+          components: [{ component: 'Text', id: 'root', text: 'Hello' }],
+          surfaceId: 'room',
+        },
+        version: '1.0',
+      },
+    ];
+    const inline = validateSurface(ask());
+    expect(inline.ok && inline.record.presentation).toBe('inline');
+    const full = validateSurface(ask('full'));
+    expect(full.ok ? [] : full.errors).toEqual([]);
+    expect(full.ok && full.record.presentation).toBe('full');
+    // The A2UI message stays strict and replayable: presentation never reaches it.
+    expect(JSON.stringify(full.ok && full.record.operations)).not.toContain('presentation');
+    const wrong = validateSurface(ask('wide'));
+    expect(!wrong.ok && wrong.errors).toEqual([
+      'presentation must be "inline" or "full", not "wide"',
+    ]);
+  });
+
   it('splits a createSurface that carries its components and data model inline', () => {
     const result = validateSurface([
       {

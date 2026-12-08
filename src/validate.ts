@@ -10,6 +10,7 @@ import {
 } from './catalog';
 import { dataModelOf, resolve, surfaceText, surfaceTitle } from './fallback';
 import { iconError } from './icons';
+import { A2UI_DEFAULT_PRESENTATION, isA2uiPresentation, splitPresentation } from './presentation';
 import { getSchemaCatalog } from './schemaCatalog';
 import type { A2uiOperation, A2uiSurfaceRecord } from './types';
 import { dropUnknownProps } from './unknownProps';
@@ -235,7 +236,16 @@ export const validateSurface = (
       ok: false,
     };
   const surfaceId = [...ids][0] ?? 'main';
-  const { dropped, operations } = dropUnknownProps(normalizeOperations(parsed, surfaceId));
+  const { operations: presented, presentation: asked } = splitPresentation(
+    normalizeOperations(parsed, surfaceId),
+  );
+  if (asked !== undefined && !isA2uiPresentation(asked))
+    return {
+      errors: [`presentation must be "inline" or "full", not ${JSON.stringify(asked)}`],
+      ok: false,
+    };
+  const presentation = isA2uiPresentation(asked) ? asked : A2UI_DEFAULT_PRESENTATION;
+  const { dropped, operations } = dropUnknownProps(presented);
 
   const errors: string[] = [];
   const components = componentsOf(operations);
@@ -295,6 +305,8 @@ export const validateSurface = (
       catalogId: A2UI_CATALOG_ID,
       fallback: title ?? surfaceText(operations, 120),
       operations,
+      // Stored explicitly, so a renderer never has to guess; older records simply have none.
+      presentation,
       surfaceId,
       title,
       version: A2UI_VERSION,

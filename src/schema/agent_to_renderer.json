@@ -35,6 +35,14 @@
               "type": "boolean",
               "description": "If true, the renderer will send the full data model of this surface in the metadata of every A2A message sent to the agent that created the surface. Defaults to false."
             },
+            "presentation": {
+              "type": "string",
+              "enum": [
+                "inline",
+                "full"
+              ],
+              "description": "LobeHub's extension (read off the message and kept off the A2UI messages a renderer replays): how much room the surface takes. 'inline', the default, keeps it in the conversation's reading column; 'full' draws it across the whole content area, for a surface the column can't hold, such as a table with several long columns."
+            },
             "components": {
               "$ref": "#/$defs/ComponentsList"
             },

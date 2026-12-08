@@ -7,6 +7,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { A2UI_CATALOG_ID, A2UI_VERSION } from '../constants';
 import { upgradeLegacyOperations } from '../legacy';
+import { readPresentation } from '../presentation';
 import type { A2uiActionPayload, A2uiSurfaceRecord, A2uiSurfaceState } from '../types';
 import { createLobeFunctions, LOBE_COMPONENTS } from './components';
 import { a2ui } from './components/a2ui';
@@ -36,6 +37,14 @@ const styles = createStaticStyles(({ css }) => ({
   root: css`
     width: 100%;
     max-width: 680px;
+  `,
+  /**
+   * The whole content area. A surface whose cells can't shrink into the reading column, such as a
+   * table with several long columns or four options side by side, asks for this in its
+   * `createSurface` message (`presentation: "full"`) instead of being clipped or scrolled.
+   */
+  full: css`
+    max-width: none;
   `,
   submitted: css`
     pointer-events: none;
@@ -80,10 +89,13 @@ export const SurfaceView = memo<SurfaceViewProps>(({ record, state, onAction }) 
   if (!surface) return record.fallback ? <Text type="secondary">{record.fallback}</Text> : null;
 
   const submitted = state?.status === 'submitted';
+  const presentation = record.presentation ?? readPresentation(record.operations);
+  const full = presentation === 'full';
   return (
     <div
       aria-disabled={submitted || undefined}
-      className={cx(styles.root, submitted && styles.submitted)}
+      className={cx(styles.root, full && styles.full, submitted && styles.submitted)}
+      data-a2ui-presentation={presentation}
     >
       {/* A plain floor; the official playground's dot grid only under several panels. */}
       <div

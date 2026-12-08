@@ -108,6 +108,46 @@ describe('floor', () => {
   });
 });
 
+describe('presentation', () => {
+  const asked = (presentation?: 'full' | 'inline') => {
+    const result = validateSurface([
+      {
+        createSurface: {
+          catalogId: 'x',
+          ...(presentation && { presentation }),
+          surfaceId: 'room',
+        },
+        version: '1.0',
+      },
+      {
+        updateComponents: {
+          components: [{ component: 'Text', id: 'root', text: 'Room' }],
+          surfaceId: 'room',
+        },
+        version: '1.0',
+      },
+    ]);
+    if (!result.ok) throw new Error(result.errors.join());
+    return result.record;
+  };
+
+  const shown = async (record: ReturnType<typeof asked>) => {
+    const { container } = render(<SurfaceView record={record} />, { wrapper });
+    await vi.waitFor(() => expect(screen.findByText('Room')).toBeTruthy());
+    return container
+      .querySelector('[data-a2ui-presentation]')
+      ?.getAttribute('data-a2ui-presentation');
+  };
+
+  it('draws in the reading column when the surface did not ask for more room', async () => {
+    expect(await shown(asked())).toBe('inline');
+  });
+
+  it('draws across the content area when the surface asked for it', async () => {
+    expect(await shown(asked('full'))).toBe('full');
+  });
+});
+
 describe('every component', () => {
   const examples = loadExamples(['basic']).map(
     (example) => [example.id, example.messages] as const,

@@ -1,3 +1,5 @@
+import type { A2uiPresentation } from './presentation';
+
 /** One A2UI agent-to-renderer message, as the Agent wrote it. */
 export type A2uiOperation = Record<string, unknown>;
 
@@ -12,6 +14,11 @@ export interface A2uiSurfaceRecord {
   catalogId: string;
   fallback: string;
   operations: A2uiOperation[];
+  /**
+   * How much room the surface takes: the conversation's reading column (`inline`, the default, so
+   * it is left off) or the whole content area (`full`), as its `createSurface` message asked.
+   */
+  presentation?: A2uiPresentation;
   /** Set once a person acted on it, where the host stores that with the record; read-only then. */
   state?: A2uiSurfaceState;
   surfaceId: string;
