@@ -24,6 +24,23 @@ Validation, rendering and the prompt all read the merged document (`A2UI_CATALOG
 
 Any component may be the root. As in the official playground, a surface stands on a dot-grid floor and each boxed component (a chart, a table, a stat, a `Card`) is its own card on it, rather than the whole surface sitting in one box.
 
+### Room
+
+A surface draws in the conversation's reading column, at most 680px, so cards line up with the prose above them. A surface whose cells can't shrink into that column, such as a table with three or four long columns, four options side by side or a wide chart, asks for the whole content area instead:
+
+```json
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "plans",
+    "catalogId": "https://lobehub.com/a2ui/catalog/v1",
+    "presentation": "full"
+  }
+}
+```
+
+`presentation` is LobeHub's extension of the `createSurface` message: `inline` (the default) or `full`. `validateSurface` reads it, keeps it off the stored operations, so the A2UI message stays strict and any other renderer draws the surface inline, and stores it on the record as `presentation`; `SurfaceView` draws a `full` surface across the content area. A host that shows a card somewhere else, a share or a preview, keeps whatever width its own container has.
+
 ### Official basic catalog coverage
 
 | Component     | Props                                                                                                   | Drawn with (`@lobehub/ui` unless noted)                                                                                                              |
@@ -144,7 +161,7 @@ A host keeps only what is its own: where an action goes, whether this person may
 | Need               | Export                                                                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Prompt, tool, run  | `createA2uiProcessor` / `getA2uiProcessor`, `getA2uiSystemPrompt`, `runA2uiTool`, `runA2uiDocsTool`, `A2UI_TOOL_*`, `A2UI_DOCS_TOOL_*` |
-| Stored surfaces    | `A2uiSurfaceRecord` (with optional `state`), `toSurfaceRecords`, `isA2uiToolResult`, `surfacesFromToolResults`, `surfacesToText`       |
+| Stored surfaces    | `A2uiSurfaceRecord` (with optional `state` and `presentation`), `toSurfaceRecords`, `isA2uiToolResult`, `surfacesFromToolResults`, `surfacesToText`       |
 | Actions            | `actionToMessage` (official renderer-to-agent `action`, readable line from `userMessage`), `parseActionMessage`                        |
 | Drawing (`/react`) | `A2uiHostProvider` with `{ canAct, sendAction, locale, labels? }`; `SurfaceList` / `HostedSurface` handle submission                   |
 

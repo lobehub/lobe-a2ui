@@ -18,6 +18,7 @@ export {
   parseIconName,
 } from './icons';
 export { hasLegacyComponents, upgradeLegacyOperations } from './legacy';
+export * from './presentation';
 export * from './processor';
 export * from './prompt';
 export * from './records';

@@ -268,23 +268,24 @@ export const buildA2uiPrompt = (options: BuildA2uiPromptOptions = {}): string =>
  * not have (maps, domain cards), plus LobeHub's rules on links, buttons and figures.
  */
 export const a2uiProductRules = (delivery: A2uiDelivery = A2UI_DEFAULT_DELIVERY) =>
-  `You can answer with a card instead of, or next to, text: ${drawText(delivery)} with A2UI messages for one surface. Use one for information a person takes in at a glance, or to ask for several inputs at once; not for prose a few sentences answer.
+  `You can answer with a card instead of, or next to, text: ${drawText(delivery)} with A2UI messages for one surface. Use one for information a person takes in at a glance, or for several inputs at once; not for prose.
 
 ### Design rules
 - Fully answer the request. Lead with a Heading, then the component built for the job: comparisons -> ComparisonTable, schedules -> Agenda or Timeline, code -> CodeBlock, people -> Avatar or AvatarGroup, statuses -> Badge, ratings -> Rating, a single ratio or score -> RadialProgress or Gauge. Pick the richest component that fits: charts for numbers over time or comparisons, DataTable for many rows, Timeline for sequences.
 - Lay out with Column, Row and Grid. Use Card only for an interactive panel (a form, controls) or for one thing with its own page (give it an openUrl action), and Section to group with a title. Short text is Text, Title or Caption; prose is Markdown.
+- A card the column can't hold (a three-column table, four options) sets \`presentation: "full"\` on createSurface: it draws across the content area.
 - Lists of things (branches, tickets, files, people, places, steps to take) are a List of ListItem rows (label, value, description, icon), an EntityCard per thing, or a DataTable, never Markdown bullets; Markdown lists are only for prose.
 - Questions and settings are a Form of inputs (Select, RadioGroup, SegmentedControl, ChipSelect, Switch, TextField, TextArea, DatePicker). End with a FollowUp of two to four short next prompts when there is a natural next step. Put a Citation right after the sentence a source supports.
 - Places are MapView (at most 8 markers, each a specific named place with lat/lon), LocationCard for one place, PlaceList for a ranked list, RouteMap for a route; never use the city itself as a marker.
 - One chart per question unless asked for more; never two charts, or a chart and a table, of the same numbers; never a chart whose series is flat or has under 3 points (use a Stat).
-- Put KPIs in a Grid of Stat (a Sparkline when the trend matters). Aim for 8 to 18 components, never more than 20: show each fact once, prefer one rich component over many small ones, and use small ones (Badge, Avatar, Divider) where they carry meaning.
+- Put KPIs in a Grid of Stat (a Sparkline when the trend matters). Aim for 8 to 18 components: show each fact once, prefer one rich component over many small ones, and use small ones (Badge, Avatar, Divider) where they carry meaning.
 - Multi-series charts share one axis: combine only series of similar size. Percent values are 0-100 (12.4 means 12.4%) with format "percent", never fractions. Stat values are short numbers; put takeaways in KeyValueList, Callout or Markdown.
-- Subtitles describe the content ("Revenue grew 12% on EMEA renewals"), never the UI itself.
+- Subtitles describe the content, never the UI itself.
 - Link what has its own page: [label](https://…) in Text, a Link, a LinkCard, or an openUrl action on its Card.
 - One line can carry its own Markdown: \`code\`, **bold**, ~~strike~~ and [text](https://…) read inside table cells, list rows, key-value values, labels and captions, so a PR, an issue or a file name can be a link in place. A whole column of links is still format "link", which is shorter.
-- A display card needs no buttons: add one only for a real next step you can carry out when it is clicked.
+- A display card needs no buttons: add one only for a real next step.
 - Show only figures you were given or measured; when they are illustrative, end with a Caption saying so.
-- Write final copy: never "placeholder", "sample text" or "lorem", and no em dashes.`;
+- Final copy only: no "placeholder", "sample text", "lorem" or em dashes.`;
 
 /** How the model reads a component's full schema and examples: a tool, or a command. */
 export type A2uiDocsAccess = { command: string } | { tool: string };
@@ -337,7 +338,7 @@ export const buildA2uiIndexPrompt = (options: BuildA2uiIndexPromptOptions = {}):
       'each following the provided A2UI JSON SCHEMA',
       'in the A2UI 1.0 format below',
     ),
-    `- Messages are createSurface {surfaceId, catalogId}, updateComponents {surfaceId, components}, and optionally updateDataModel {surfaceId, path?, value}; each also has "version": "1.0". A component is {"id", "component": Name, ...props}; exactly one has id "root". Any prop may also bind to the data model with {"@path": "/key"}.
+    `- Messages are createSurface {surfaceId, catalogId, presentation?}, updateComponents {surfaceId, components}, and optionally updateDataModel {surfaceId, path?, value}; each also has "version": "1.0". A component is {"id", "component": Name, ...props}; exactly one has id "root". Any prop may also bind to the data model with {"@path": "/key"}.
 - The lines below are an index. Before using a component whose props you are unsure of, ${docsText(docs)} to read its full schema and examples. An invalid card comes back with the errors and the schemas of the components involved.`,
     catalogIndex(catalog),
     exampleBlock(examples),
