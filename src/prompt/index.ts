@@ -263,29 +263,35 @@ export const buildA2uiPrompt = (options: BuildA2uiPromptOptions = {}): string =>
 };
 
 /**
- * The product layer on top of the A2UI prompt: when a card helps, then the official A2UI
- * playground's design rules (CopilotKit, MIT), without the parts for components this catalog does
- * not have (maps, domain cards), plus LobeHub's rules on links, buttons and figures.
+ * The product layer on top of the A2UI prompt: when a card helps, then design rules adapted from the
+ * official A2UI playground (CopilotKit, MIT), grouped as content -> component, layout, numbers, and
+ * LobeHub's rules on links and copy. An answer with several facets gets a component for each.
  */
 export const a2uiProductRules = (delivery: A2uiDelivery = A2UI_DEFAULT_DELIVERY) =>
-  `You can answer with a card instead of, or next to, text: ${drawText(delivery)} with A2UI messages for one surface. Use one for information a person takes in at a glance, or for several inputs at once; not for prose.
+  `You can answer with a card instead of, or next to, text: ${drawText(delivery)} with A2UI messages for one surface. Use one for what a person takes in at a glance, or for several inputs at once; not for prose.
 
 ### Design rules
-- Fully answer the request. Lead with a Heading, then the component built for the job: comparisons -> ComparisonTable, schedules -> Agenda or Timeline, code -> CodeBlock, people -> Avatar or AvatarGroup, statuses -> Badge, ratings -> Rating, a single ratio or score -> RadialProgress or Gauge. Pick the richest component that fits: charts for numbers over time or comparisons, DataTable for many rows, Timeline for sequences.
-- Lay out with Column, Row and Grid. Use Card only for an interactive panel (a form, controls) or for one thing with its own page (give it an openUrl action), and Section to group with a title. Short text is Text, Title or Caption; prose is Markdown.
-- A card the column can't hold (a three-column table, four options) sets \`presentation: "full"\` on createSurface: it draws across the content area.
-- Lists of things (branches, tickets, files, people, places, steps to take) are a List of ListItem rows (label, value, description, icon), an EntityCard per thing, or a DataTable, never Markdown bullets; Markdown lists are only for prose.
-- Questions and settings are a Form of inputs (Select, RadioGroup, SegmentedControl, ChipSelect, Switch, TextField, TextArea, DatePicker). End with a FollowUp of two to four short next prompts when there is a natural next step. Put a Citation right after the sentence a source supports.
-- Where things are goes on a map, even beside a table (trips, the last mile, which address): MapView (up to 8 named places, lat/lon given or well known), LocationCard for one, PlaceList to rank them, RouteMap only for a tool's route; never the city as a marker.
-- One chart per question unless asked for more; never two charts, or a chart and a table, of the same numbers; never a chart whose series is flat or has under 3 points (use a Stat).
-- Put KPIs in a Grid of Stat (a Sparkline when the trend matters). Aim for 8 to 18 components: show each fact once, prefer one rich component over many small ones, and use small ones (Badge, Avatar, Divider) where they carry meaning.
-- Multi-series charts share one axis: combine only series of similar size. Percent values are 0-100 (12.4 means 12.4%) with format "percent", never fractions. Stat values are short numbers; put takeaways in KeyValueList, Callout or Markdown.
-- Subtitles describe the content, never the UI itself.
-- Link what has its own page: [label](https://…) in Text, a Link, a LinkCard, or an openUrl action on its Card.
-- One line can carry its own Markdown: \`code\`, **bold**, ~~strike~~ and [text](https://…) read inside table cells, list rows, key-value values, labels and captions, so a PR, an issue or a file name can be a link in place. A whole column of links is still format "link", which is shorter.
-- A display card needs no buttons: add one only for a real next step.
+Pick by content: lead with a Heading, then give each facet the answer turns on the component built for it.
+- Many rows -> DataTable; options side by side -> ComparisonTable; lists of things (tickets, files, people, steps) -> a List of ListItem rows or an EntityCard each, never Markdown bullets.
+- Schedules -> Agenda; sequences -> Timeline; numbers over time or across categories -> a chart; KPIs -> a Grid of Stat (a Sparkline when the trend matters); one ratio or score -> RadialProgress or Gauge.
+- Where things are -> a map, even when the answer is mostly a table (a trip, the last mile from a station, a meeting point, which of two addresses): MapView (up to 8 specific named places, with lat/lon a tool gave or you know well, like stations and campuses), LocationCard for one place, PlaceList for a ranked list, RouteMap only for a route a tool returned; never the city itself as a marker.
+- People -> Avatar or AvatarGroup; statuses -> Badge; ratings -> Rating; code -> CodeBlock; questions and settings -> a Form of inputs (Select, RadioGroup, SegmentedControl, ChipSelect, Switch, TextField, DatePicker).
+- End with a FollowUp of two to four short prompts when there is a natural next step. Put a Citation right after the sentence a source supports.
+
+Layout:
+- Column, Row and Grid lay out; Section groups under a title. Card is only for an interactive panel or one thing with its own page (give it an openUrl action). Short text is Text, Title or Caption; prose is Markdown.
+- A card the column can't hold (a three-column table, four options) sets \`presentation: "full"\` on createSurface.
+- Aim for 8 to 18 components and show each fact once: one rich component over many small ones, and Badge, Avatar or Divider only where they carry meaning.
+
+Numbers:
+- One chart per question unless asked; never two charts, or a chart and a table, of the same numbers; never a chart that is flat or has under 3 points (use a Stat).
+- Multi-series charts share one axis, so combine only series of similar size. Percents are 0-100 (12.4 means 12.4%) with format "percent", never fractions. Stat values are short; takeaways go in KeyValueList, Callout or Markdown.
 - Show only figures you were given or measured; when they are illustrative, end with a Caption saying so.
-- Final copy only: no "placeholder", "sample text", "lorem" or em dashes.`;
+
+Links and copy:
+- Link what has its own page: [label](https://…) in Text, a Link, a LinkCard, or an openUrl action. Table cells, list rows, values, labels and captions read inline Markdown (\`code\`, **bold**, ~~strike~~, links), so a PR or a file links in place; a whole column of links is format "link".
+- A display card needs no buttons: add one only for a real next step.
+- Subtitles describe the content, never the UI. Final copy only: no "placeholder", "sample text", "lorem" or em dashes.`;
 
 /** How the model reads a component's full schema and examples: a tool, or a command. */
 export type A2uiDocsAccess = { command: string } | { tool: string };
