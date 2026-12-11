@@ -1,3 +1,4 @@
+import { surfaceToText } from './fallback';
 import { A2UI_TOOL_NAME } from './tool';
 import type { A2uiSurfaceRecord } from './types';
 
@@ -38,10 +39,15 @@ export const surfacesFromToolResults = (
     .filter(isA2uiToolResult)
     .map((tool) => (tool!.result!.state as { surface: A2uiSurfaceRecord }).surface);
 
-/** Surfaces as text lines (`[Card] …`), for where they can't be drawn: history, previews. */
+/**
+ * Surfaces as text lines (`[Card] …`), for where they can't be drawn: the message text an Agent
+ * reads back, a bot platform, previews. The line is the surface's own words, not its `fallback`:
+ * a titled card keeps only its title in `fallback`, so a reader that cannot draw the card would
+ * lose everything inside it — the rows of a KeyValueList, the figures of a table.
+ */
 export const surfacesToText = (surfaces: readonly A2uiSurfaceRecord[]) =>
   surfaces
-    .map((surface) => surface.fallback || surface.title)
+    .map((surface) => surfaceToText(surface) || surface.fallback || surface.title)
     .filter(Boolean)
     .map((line) => `[Card] ${line}`)
     .join('\n');

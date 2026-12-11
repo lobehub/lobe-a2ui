@@ -39,4 +39,35 @@ describe('stored surfaces', () => {
       '[Card] Plan\n[Card] T',
     );
   });
+
+  it('keeps what is inside a titled card, not only its title', () => {
+    const card = {
+      ...surface,
+      fallback: '监控对象与采集',
+      operations: [
+        {
+          createSurface: { catalogId: 'c', surfaceId: 's' },
+          version: '1.0',
+        },
+        {
+          updateComponents: {
+            components: [
+              {
+                component: 'KeyValueList',
+                id: 'root',
+                items: [{ label: 'Binance', value: '沿用项目标的 `SKHYNIXUSDT`；官方盘口接口' }],
+                title: '监控对象与采集',
+              },
+            ],
+            surfaceId: 's',
+          },
+          version: '1.0',
+        },
+      ],
+      title: '监控对象与采集',
+    };
+    expect(surfacesToText([card])).toBe(
+      '[Card] 监控对象与采集 · Binance: 沿用项目标的 SKHYNIXUSDT；官方盘口接口',
+    );
+  });
 });
