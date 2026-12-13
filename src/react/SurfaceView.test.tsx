@@ -487,6 +487,24 @@ describe('DataTable link cells', () => {
     expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 
+  it('draws Markdown links written in a link cell', async () => {
+    const { container } = render(
+      <SurfaceView
+        record={branches([
+          {
+            pr: '[#21761](https://github.com/lobehub/lobehub/issues/21761) [#18800](https://github.com/lobehub/lobehub/issues/18800)',
+          },
+        ])}
+      />,
+      { wrapper },
+    );
+
+    const first = await screen.findByRole('link', { name: '#21761' });
+    expect(first.getAttribute('href')).toBe('https://github.com/lobehub/lobehub/issues/21761');
+    expect(screen.getByRole('link', { name: '#18800' })).toBeTruthy();
+    expect(container.querySelector('tbody')?.textContent).not.toContain('](');
+  });
+
   it('sorts a link column by the text it shows', async () => {
     const { container } = render(
       <SurfaceView record={branches([{ pr: pr(300) }, { pr: pr(99) }])} />,

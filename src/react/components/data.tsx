@@ -135,10 +135,13 @@ const linkCell = (value: unknown) => {
   return { href, label: record ? cell(record.text) || href || '' : cell(value) };
 };
 
-/** A cell with an https target opens in a new tab; without one it stays plain text. */
+/**
+ * A cell with an https target opens in a new tab. Without one it reads inline Markdown, so a
+ * cell that lists several links as `[#1](https://…) [#2](https://…)` still draws them.
+ */
 const link = (value: unknown): ReactNode => {
   const { href, label } = linkCell(value);
-  if (!href) return label;
+  if (!href) return inline(label);
   return (
     <a className={a2ui.link} href={href} rel="noopener noreferrer" target="_blank">
       {label || href}
