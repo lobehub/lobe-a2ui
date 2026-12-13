@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.8.2](https://github.com/lobehub/lobe-a2ui/compare/v1.8.1...v1.8.2) (2026-12-13)
+
+### Bug Fixes
+
+- **data-table:** read Markdown links in a link-format cell ([fd8b800](https://github.com/lobehub/lobe-a2ui/commit/fd8b800576d0be6cad26b63f9cd2e8c4eae63e39)), closes [#27](https://github.com/lobehub/lobe-a2ui/issues/27)
+
 ## [1.8.1](https://github.com/lobehub/lobe-a2ui/compare/v1.8.0...v1.8.1) (2026-12-10)
 
 # [1.8.0](https://github.com/lobehub/lobe-a2ui/compare/v1.7.3...v1.8.0) (2026-12-08)
