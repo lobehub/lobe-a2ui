@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.9.1](https://github.com/lobehub/lobe-a2ui/compare/v1.9.0...v1.9.1) (2026-12-14)
+
+### Bug Fixes
+
+- **react:** read inline markdown in a plain string List row ([528e324](https://github.com/lobehub/lobe-a2ui/commit/528e324ae3ff89f20d74d3092b9795e372a20239)), closes [#29](https://github.com/lobehub/lobe-a2ui/issues/29)
+
 # [1.9.0](https://github.com/lobehub/lobe-a2ui/compare/v1.8.2...v1.9.0) (2026-12-14)
 
 ### Features
