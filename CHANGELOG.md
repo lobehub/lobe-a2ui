@@ -2,6 +2,12 @@
 
 # Changelog
 
+# [1.9.0](https://github.com/lobehub/lobe-a2ui/compare/v1.8.2...v1.9.0) (2026-12-14)
+
+### Features
+
+- **stat:** Colour a change by the metric's polarity ([67cceed](https://github.com/lobehub/lobe-a2ui/commit/67cceedd050fb4652fcf697d58df629f1e12f2ce)), closes [#28](https://github.com/lobehub/lobe-a2ui/issues/28)
+
 ## [1.8.2](https://github.com/lobehub/lobe-a2ui/compare/v1.8.1...v1.8.2) (2026-12-13)
 
 ### Bug Fixes
