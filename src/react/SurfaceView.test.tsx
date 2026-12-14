@@ -559,6 +559,50 @@ describe('DataTable inline markdown cells', () => {
   });
 });
 
+describe('List rows', () => {
+  const list = (items: string[]) => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [{ component: 'List', id: 'root', items, marker: 'number' }],
+          surfaceId: 'points',
+        },
+        version: '1.0',
+      },
+    ]);
+    if (!result.ok) throw new Error(result.errors.join());
+    return result.record;
+  };
+
+  it('draws markdown written in a plain string row as inline text', async () => {
+    const { container } = render(
+      <SurfaceView
+        record={list([
+          '[#25112](https://github.com/lobehub/lobehub/pull/25112) gives a fix',
+          'Run `plugin republish` per listing',
+        ])}
+      />,
+      { wrapper },
+    );
+
+    const link = await screen.findByRole('link', { name: '#25112' });
+    expect(link.getAttribute('href')).toBe('https://github.com/lobehub/lobehub/pull/25112');
+    expect(container.querySelector('code')?.textContent).toBe('plugin republish');
+    // Nothing of the punctuation reaches the reader.
+    expect(container.textContent).not.toContain('](https://');
+    expect(container.textContent).not.toContain('`');
+  });
+
+  it('keeps a plain string row without markdown as written', async () => {
+    const { container } = render(<SurfaceView record={list(['a_b.ts and PR #453'])} />, {
+      wrapper,
+    });
+
+    expect(await screen.findByText('a_b.ts and PR #453')).toBeTruthy();
+    expect(container.querySelector('a')).toBeNull();
+  });
+});
+
 describe('locale', () => {
   it('resolves language tags to built-in labels', () => {
     expect(resolveA2uiLocale('zh-CN')).toBe('zh-CN');
