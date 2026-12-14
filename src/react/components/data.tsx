@@ -36,6 +36,7 @@ import type { ReactNode } from 'react';
 
 import { A2UI_LIST_LIMITS } from '../../constants';
 import { useA2uiHost } from '../host';
+import { metricDirection } from '../metricDelta';
 import { a2ui } from './a2ui';
 import { formatNumber, isNumberFormat } from './format';
 import { useLucideIcon } from './icon';
@@ -50,36 +51,46 @@ import { cell, childrenOf, define, rowsOf, safeUrl } from './shared';
 type Row = Record<string, unknown>;
 const text = (value: unknown) =>
   value === undefined || value === null ? undefined : String(value);
-const DIRECTIONS = new Set(['up', 'down', 'flat']);
-const directionOf = (value: unknown) =>
-  DIRECTIONS.has(value as string) ? (value as 'up' | 'down' | 'flat') : undefined;
+/** A prop that reads inline Markdown, or nothing when the card leaves it out. */
+const markdownText = (value: unknown) => (value === undefined ? undefined : inline(String(value)));
 
 // --- KPIs ----------------------------------------------------------------------------------------
+
+/**
+ * The tone the figure itself takes. @lobehub/ui pulls a figure out of the text colour for danger
+ * and warning only, so a positive tone keeps its text colour: the change carries the good news.
+ */
+const valueTone = (tone: unknown) =>
+  tone === 'negative' ? 'danger' : tone === 'warning' ? 'warning' : undefined;
 
 export const StatView = define('Stat', ({ props }) => {
   const icon = useLucideIcon(typeof props.icon === 'string' ? props.icon : undefined);
   return (
     <StatCard
-      delta={props.delta === undefined ? undefined : inline(String(props.delta))}
-      direction={directionOf(props.trend)}
-      hint={props.caption === undefined ? undefined : inline(String(props.caption))}
+      delta={markdownText(props.delta)}
+      // No arrow: `direction` then only sets the colour, which `polarity` may flip for a metric
+      // where lower is better.
+      deltaIcon={false}
+      direction={metricDirection(props.trend, props.polarity)}
+      hint={markdownText(props.caption)}
       label={inline(text(props.label) ?? '')}
       mark={icon}
       value={text(props.value) ?? ''}
-      valueTone={
-        props.tone === 'negative' ? 'danger' : props.tone === 'warning' ? 'warning' : undefined
-      }
+      valueTone={valueTone(props.tone)}
     />
   );
 });
 
 export const StatGroupView = define('StatGroup', ({ props }) => (
   <MetricStrip
+    deltaIcon={false}
     items={rowsOf<Row>(props.items, A2UI_LIST_LIMITS.StatGroup.items).map((item) => ({
-      delta: item.delta === undefined ? undefined : inline(String(item.delta)),
-      direction: directionOf(item.trend),
+      delta: markdownText(item.delta),
+      direction: metricDirection(item.trend, item.polarity),
+      hint: markdownText(item.caption),
       label: inline(text(item.label) ?? ''),
       value: inline(text(item.value) ?? ''),
+      valueTone: valueTone(item.tone),
     }))}
   />
 ));

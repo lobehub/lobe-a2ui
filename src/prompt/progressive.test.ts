@@ -32,7 +32,9 @@ describe('progressive prompt', () => {
   it('indexes every component and function in one line each, with their props', () => {
     const prompt = getA2uiSystemPrompt();
     expect(prompt).toMatch(/- LineChart\(title\?: string, subtitle\?: string/);
-    expect(prompt).toMatch(/- StatGroup\(items: \{label, value, delta\?, trend\?\}\[\]/);
+    expect(prompt).toMatch(
+      /- StatGroup\(items: \{label, value, delta\?, trend\?, polarity\?, tone\?, caption\?\}\[\]/,
+    );
     // Retired 1.x components and props kept for replay stay out of the index.
     expect(prompt).not.toMatch(/- Metrics\(/);
     expect(prompt).not.toMatch(/Avatar\([^)]*shape\?/);

@@ -487,6 +487,21 @@
             }
           ]
         },
+        "polarity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": ["higher-is-better", "lower-is-better", "neutral"],
+              "description": "Which way this metric is good, when `trend` alone would mislead: `lower-is-better` for latency, error rate and cost, `higher-is-better` for throughput and revenue. The change is coloured by whether the move was good, while its figure and delta text still read as the raw move. Unset, up is good and down is bad; `neutral` leaves the change grey."
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "common_types.json#/$defs/FunctionCall"
+            }
+          ]
+        },
         "caption": {
           "anyOf": [
             {
@@ -590,6 +605,50 @@
                           {
                             "type": "string",
                             "enum": ["up", "down", "flat"]
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/DataBinding"
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/FunctionCall"
+                          }
+                        ]
+                      },
+                      "polarity": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["higher-is-better", "lower-is-better", "neutral"],
+                            "description": "Which way this metric is good, when `trend` alone would mislead: `lower-is-better` for latency, error rate and cost, `higher-is-better` for throughput and revenue. The change is coloured by whether the move was good, while its figure and delta text still read as the raw move. Unset, up is good and down is bad; `neutral` leaves the change grey."
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/DataBinding"
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/FunctionCall"
+                          }
+                        ]
+                      },
+                      "tone": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": ["default", "positive", "negative", "warning", "info", "accent"],
+                            "description": "Colours the figure, not the change: `negative` and `warning` only, as on Stat."
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/DataBinding"
+                          },
+                          {
+                            "$ref": "common_types.json#/$defs/FunctionCall"
+                          }
+                        ]
+                      },
+                      "caption": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "One line under the change, such as the baseline or the target."
                           },
                           {
                             "$ref": "common_types.json#/$defs/DataBinding"
