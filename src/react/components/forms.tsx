@@ -92,7 +92,7 @@ const ListRows = ({
   const iconOf = useLucideResolver();
   const rows = items.map((item, index) =>
     typeof item === 'string'
-      ? { key: index, label: item }
+      ? { key: index, label: inline(item) }
       : {
           description:
             item.description === undefined ? undefined : inline(String(item.description)),
