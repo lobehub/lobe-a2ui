@@ -10,5 +10,5 @@ export {
   useA2uiLabels,
 } from './host';
 export { METRIC_MIN_CELL_WIDTH, metricColumns } from './metricLayout';
-export type { SurfaceViewProps } from './SurfaceView';
+export type { HostedSurfaceProps, SurfaceViewProps } from './SurfaceView';
 export { HostedSurface, SurfaceList, SurfaceView } from './SurfaceView';
