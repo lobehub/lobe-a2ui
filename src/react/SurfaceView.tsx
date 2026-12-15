@@ -53,6 +53,13 @@ const styles = createStaticStyles(({ css }) => ({
 }));
 
 export interface SurfaceViewProps {
+  /**
+   * Optional dynamic data model for live or time-travel surfaces. When this changes while
+   * `record.operations` stays the same, `SurfaceView` dispatches an incremental `updateDataModel`
+   * message into the existing `MessageProcessor` instead of recreating it, preserving local UI
+   * state such as active tabs, search text, and table pagination.
+   */
+  dataModel?: Record<string, unknown>;
   /** Called when a person triggers an action; the host sends it to the Agent. */
   onAction?: (action: A2uiActionPayload) => void;
   record: A2uiSurfaceRecord;
@@ -64,18 +71,64 @@ export interface SurfaceViewProps {
  * Draws one stored surface. Each record replays into its own processor, so surfaces in a
  * conversation never share data models, and a record that fails to replay falls back to its text.
  */
-export const SurfaceView = memo<SurfaceViewProps>(({ record, state, onAction }) => {
+export const SurfaceView = memo<SurfaceViewProps>(({ dataModel, record, state, onAction }) => {
   const locale = useA2uiHost()?.locale;
+  const latestDataModelRef = useRef(dataModel);
+  latestDataModelRef.current = dataModel;
+  const appliedDataModelRef = useRef<{
+    dataModel: Record<string, unknown> | undefined;
+    processor: MessageProcessor | null;
+  }>({ dataModel: undefined, processor: null });
+
   const processor = useMemo(() => {
     const next = new MessageProcessor([getLobeCatalog(locale)] as never);
     try {
       // Cards stored before 1.1 are rewritten into today's catalog before they replay.
       next.processMessages(upgradeLegacyOperations(record.operations, locale) as never);
+      if (latestDataModelRef.current !== undefined) {
+        next.processMessages([
+          {
+            updateDataModel: {
+              path: '/',
+              surfaceId: record.surfaceId,
+              value: latestDataModelRef.current,
+            },
+            version: A2UI_VERSION,
+          },
+        ] as never);
+      }
     } catch {
       return null;
     }
+    appliedDataModelRef.current = { dataModel: latestDataModelRef.current, processor: next };
     return next;
-  }, [record, locale]);
+  }, [record.operations, record.surfaceId, locale]);
+
+  useEffect(() => {
+    if (!processor || dataModel === undefined) return;
+    if (
+      appliedDataModelRef.current.processor === processor &&
+      appliedDataModelRef.current.dataModel === dataModel
+    ) {
+      return;
+    }
+    try {
+      processor.processMessages([
+        {
+          updateDataModel: {
+            path: '/',
+            surfaceId: record.surfaceId,
+            value: dataModel,
+          },
+          version: A2UI_VERSION,
+        },
+      ] as never);
+      appliedDataModelRef.current = { dataModel, processor };
+    } catch {
+      // Keep the last valid data model rendered when an incremental update fails.
+    }
+  }, [processor, record.surfaceId, dataModel]);
+
   const surface = processor?.model.surfacesMap.get(record.surfaceId) ?? null;
 
   useEffect(() => {
@@ -114,12 +167,18 @@ export const SurfaceView = memo<SurfaceViewProps>(({ record, state, onAction }) 
 
 SurfaceView.displayName = 'A2uiSurfaceView';
 
+export interface HostedSurfaceProps {
+  /** Optional incremental data model override for live/time-travel cards. */
+  dataModel?: Record<string, unknown>;
+  record: A2uiSurfaceRecord;
+}
+
 /**
  * One stored surface wired to the enclosing host: its actions go to `host.sendAction`, and once
  * one is accepted (or the record says it was submitted) the surface turns read-only. Hosts render
  * this instead of handling submission themselves.
  */
-export const HostedSurface = memo<{ record: A2uiSurfaceRecord }>(({ record }) => {
+export const HostedSurface = memo<HostedSurfaceProps>(({ dataModel, record }) => {
   const host = useA2uiHost();
   const [local, setLocal] = useState<A2uiSurfaceState>();
   // Set synchronously, so a second click while the first is sending, or before the surface
@@ -145,7 +204,7 @@ export const HostedSurface = memo<{ record: A2uiSurfaceRecord }>(({ record }) =>
         : undefined,
     [host, open, record],
   );
-  return <SurfaceView record={record} state={state} onAction={onAction} />;
+  return <SurfaceView dataModel={dataModel} record={record} state={state} onAction={onAction} />;
 });
 
 HostedSurface.displayName = 'A2uiHostedSurface';

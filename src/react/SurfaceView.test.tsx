@@ -14,7 +14,7 @@ import { A2uiIcon } from './components';
 import { a2ui } from './components/a2ui';
 import { A2uiHostProvider, resolveA2uiLocale } from './host';
 import { LUCIDE_ICONS } from './icons/lucide';
-import { SurfaceList, SurfaceView } from './SurfaceView';
+import { HostedSurface, SurfaceList, SurfaceView } from './SurfaceView';
 
 afterEach(cleanup);
 
@@ -609,5 +609,57 @@ describe('locale', () => {
     expect(resolveA2uiLocale('zh_HK')).toBe('zh-CN');
     expect(resolveA2uiLocale('fr-FR')).toBe('en-US');
     expect(resolveA2uiLocale(undefined)).toBe('en-US');
+  });
+});
+
+describe('incremental dataModel updates', () => {
+  const skeletonRecord = () => {
+    const result = validateSurface([
+      {
+        updateComponents: {
+          components: [
+            { children: ['head', 'kpi'], component: 'Column', id: 'root' },
+            { component: 'Heading', id: 'head', text: { '@path': '/title' } },
+            { component: 'Stat', id: 'kpi', label: 'Open PRs', value: { '@path': '/count' } },
+          ],
+          surfaceId: 'live_metrics',
+        },
+        version: '1.0',
+      },
+    ]);
+    if (!result.ok) throw new Error(result.errors.join());
+    return result.record;
+  };
+
+  it('renders initial dataModel and updates in place without remounting the floor', async () => {
+    const record = skeletonRecord();
+    const { container, rerender } = render(
+      <SurfaceView dataModel={{ count: '12', title: 'Weekly PRs' }} record={record} />,
+      { wrapper },
+    );
+
+    expect(await screen.findByText('Weekly PRs')).toBeTruthy();
+    expect(screen.getByText('12')).toBeTruthy();
+    const floorBefore = container.querySelector('[data-a2ui="floor"]');
+
+    rerender(<SurfaceView dataModel={{ count: '19', title: 'Weekly PRs (Updated)' }} record={record} />);
+
+    expect(await screen.findByText('Weekly PRs (Updated)')).toBeTruthy();
+    expect(screen.getByText('19')).toBeTruthy();
+    expect(container.querySelector('[data-a2ui="floor"]')).toBe(floorBefore);
+  });
+
+  it('forwards dataModel through HostedSurface', async () => {
+    const record = skeletonRecord();
+    const { rerender } = render(
+      <HostedSurface dataModel={{ count: '5', title: 'Hosted Live' }} record={record} />,
+      { wrapper },
+    );
+
+    expect(await screen.findByText('Hosted Live')).toBeTruthy();
+    expect(screen.getByText('5')).toBeTruthy();
+
+    rerender(<HostedSurface dataModel={{ count: '8', title: 'Hosted Live' }} record={record} />);
+    expect(await screen.findByText('8')).toBeTruthy();
   });
 });
