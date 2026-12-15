@@ -2,6 +2,12 @@
 
 # Changelog
 
+# [1.10.0](https://github.com/lobehub/lobe-a2ui/compare/v1.9.2...v1.10.0) (2026-12-15)
+
+### Features
+
+- **react:** support incremental dataModel updates in SurfaceView and HostedSurface ([25f5ba2](https://github.com/lobehub/lobe-a2ui/commit/25f5ba2a7f1ce565e83cdc3f932f50bee0b4eab9))
+
 ## [1.9.2](https://github.com/lobehub/lobe-a2ui/compare/v1.9.1...v1.9.2) (2026-12-15)
 
 ### Bug Fixes
