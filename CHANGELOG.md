@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.9.2](https://github.com/lobehub/lobe-a2ui/compare/v1.9.1...v1.9.2) (2026-12-15)
+
+### Bug Fixes
+
+- **records:** keep a card's content in its text form ([283b4c7](https://github.com/lobehub/lobe-a2ui/commit/283b4c73e99ef1a87b26a27610114754817c68e5)), closes [#26](https://github.com/lobehub/lobe-a2ui/issues/26)
+
 ## [1.9.1](https://github.com/lobehub/lobe-a2ui/compare/v1.9.0...v1.9.1) (2026-12-14)
 
 ### Bug Fixes
