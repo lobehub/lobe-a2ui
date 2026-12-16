@@ -55,6 +55,7 @@ import lobehub_model_comparison from './lobehub/v1/model-comparison.json';
 import lobehub_offsite_agenda from './lobehub/v1/offsite-agenda.json';
 import lobehub_order_status from './lobehub/v1/order-status.json';
 import lobehub_plan_comparison from './lobehub/v1/plan-comparison.json';
+import lobehub_release_card from './lobehub/v1/release-card.json';
 import lobehub_release_pipeline from './lobehub/v1/release-pipeline.json';
 import lobehub_sales_dashboard from './lobehub/v1/sales-dashboard.json';
 import lobehub_service_health from './lobehub/v1/service-health.json';
@@ -124,6 +125,7 @@ export const A2UI_EXAMPLES = {
   { ...lobehub_offsite_agenda, catalog: 'lobehub', id: 'offsite-agenda' },
   { ...lobehub_order_status, catalog: 'lobehub', id: 'order-status' },
   { ...lobehub_plan_comparison, catalog: 'lobehub', id: 'plan-comparison' },
+  { ...lobehub_release_card, catalog: 'lobehub', id: 'release-card' },
   { ...lobehub_release_pipeline, catalog: 'lobehub', id: 'release-pipeline' },
   { ...lobehub_sales_dashboard, catalog: 'lobehub', id: 'sales-dashboard' },
   { ...lobehub_service_health, catalog: 'lobehub', id: 'service-health' },

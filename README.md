@@ -98,7 +98,7 @@ The 1.x components (`Metrics`, `Chart`, `Statistic`, `Table`, `KeyValue`, `Steps
 
 ### Examples
 
-Like google/A2UI's `catalogs/<name>/<version>/examples`, every catalog ships complete example surfaces: `src/examples/basic/v1` holds the 43 official basic examples verbatim, `src/examples/lobehub/v1` fourteen LobeHub surfaces written the way the official playground writes them, covering every extension component and chart. `loadExamples(catalogs, ids?)` reads them; tests validate and render every one.
+Like google/A2UI's `catalogs/<name>/<version>/examples`, every catalog ships complete example surfaces: `src/examples/basic/v1` holds the 43 official basic examples verbatim, `src/examples/lobehub/v1` twenty-one LobeHub surfaces written the way the official playground writes them, covering every extension component and chart. `loadExamples(catalogs, ids?)` reads them; tests validate and render every one.
 
 ### Prompt
 
