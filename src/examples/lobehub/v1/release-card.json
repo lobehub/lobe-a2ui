@@ -28,8 +28,7 @@
           },
           {
             "id": "changes",
-            "component": "Grid",
-            "columns": 3,
+            "component": "Column",
             "children": ["features", "fixes", "improvements"]
           },
           {
