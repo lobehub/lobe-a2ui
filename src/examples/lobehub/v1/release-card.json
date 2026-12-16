@@ -1,0 +1,128 @@
+{
+  "name": "Release Card",
+  "description": "A release card: a Heading with the release time, duration and download sizes in one line under it, then a tile per change type (new features, fixes, improvements), each a List of one-line changes.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "release-card",
+        "catalogId": "https://lobehub.com/a2ui/catalog/v1"
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "release-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": ["head", "changes"]
+          },
+          {
+            "id": "head",
+            "component": "Heading",
+            "text": "v0.2.8 已发布",
+            "eyebrow": "Lobot Stable",
+            "subtitle": "12月16日 00:14 发布 · 用时 19.5 分钟 · macOS 156M · Windows 150M · Linux 174M"
+          },
+          {
+            "id": "changes",
+            "component": "Column",
+            "children": ["features", "fixes", "improvements"]
+          },
+          {
+            "id": "features",
+            "component": "Card",
+            "child": "featuresBody"
+          },
+          {
+            "id": "featuresBody",
+            "component": "Column",
+            "children": ["featuresTitle", "featuresList"]
+          },
+          {
+            "id": "featuresTitle",
+            "component": "Title",
+            "text": "新功能"
+          },
+          {
+            "id": "featuresList",
+            "component": "List",
+            "marker": "bullet",
+            "items": { "@path": "/features" }
+          },
+          {
+            "id": "fixes",
+            "component": "Card",
+            "child": "fixesBody"
+          },
+          {
+            "id": "fixesBody",
+            "component": "Column",
+            "children": ["fixesTitle", "fixesList"]
+          },
+          {
+            "id": "fixesTitle",
+            "component": "Title",
+            "text": "修复"
+          },
+          {
+            "id": "fixesList",
+            "component": "List",
+            "marker": "bullet",
+            "items": { "@path": "/fixes" }
+          },
+          {
+            "id": "improvements",
+            "component": "Card",
+            "child": "improvementsBody"
+          },
+          {
+            "id": "improvementsBody",
+            "component": "Column",
+            "children": ["improvementsTitle", "improvementsList"]
+          },
+          {
+            "id": "improvementsTitle",
+            "component": "Title",
+            "text": "体验"
+          },
+          {
+            "id": "improvementsList",
+            "component": "List",
+            "marker": "bullet",
+            "items": { "@path": "/improvements" }
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "release-card",
+        "path": "/",
+        "value": {
+          "features": [
+            "子区标题栏的成员头像上可以直接移出成员",
+            "会话右键菜单新增「标记为已读」"
+          ],
+          "fixes": [
+            "@所有人 只通知成员，不再唤起所有 Agent",
+            "动态里已读的条目保持已读，切换工作区不再清空",
+            "离开摘要触发更准，过期摘要会刷新",
+            "桌面端图片重新走磁盘缓存",
+            "技能面板能打开 Agent 自己的技能",
+            "内置 lh 的 term 命令恢复可用"
+          ],
+          "improvements": [
+            "频道授权只显示频道名",
+            "回复语言选择器改为单选切换",
+            "工作区菜单的未读数保持圆形",
+            "英文界面文案统一打磨"
+          ]
+        }
+      }
+    }
+  ]
+}
