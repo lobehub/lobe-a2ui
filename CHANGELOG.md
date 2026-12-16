@@ -2,6 +2,12 @@
 
 # Changelog
 
+# [1.11.0](https://github.com/lobehub/lobe-a2ui/compare/v1.10.0...v1.11.0) (2026-12-16)
+
+### Features
+
+- **examples:** add the release card template ([92c0f8b](https://github.com/lobehub/lobe-a2ui/commit/92c0f8befcd307944004901d2d1840ca161f0bdb)), closes [#31](https://github.com/lobehub/lobe-a2ui/issues/31)
+
 # [1.10.0](https://github.com/lobehub/lobe-a2ui/compare/v1.9.2...v1.10.0) (2026-12-15)
 
 ### Features
