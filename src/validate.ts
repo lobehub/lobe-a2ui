@@ -213,6 +213,36 @@ const calledFunctions = (value: unknown, found = new Set<string>()) => {
   return found;
 };
 
+/**
+ * Props that place another component, by id, inside this one. A Modal's `trigger` only points at
+ * a component placed elsewhere, so it is not one.
+ */
+const CHILD_PROPS = ['child', 'children', 'content', 'contentChild'];
+
+/**
+ * A surface is a tree: each component sits under one parent. One listed under two (a Section's
+ * child repeated in the root Column, say) renders twice, so it is refused with the fix.
+ */
+const parentErrors = (components: Record<string, unknown>[]) => {
+  // An incremental update sends a component again; its latest definition is the one that counts.
+  const latest = [...new Map(components.map((component) => [component.id, component])).values()];
+  const ids = new Set(latest.map((component) => component.id));
+  const parents = new Map<string, string[]>();
+  for (const component of latest)
+    for (const prop of CHILD_PROPS) {
+      const value = component[prop];
+      const refs = Array.isArray(value) ? value : [value];
+      for (const ref of new Set(refs))
+        if (typeof ref === 'string' && ids.has(ref))
+          parents.set(ref, [...(parents.get(ref) ?? []), String(component.id)]);
+    }
+  return [...parents].flatMap(([id, under]) =>
+    under.length > 1
+      ? [`${id} is placed under ${under.join(' and ')}: list each component under one parent only`]
+      : [],
+  );
+};
+
 export const validateSurface = (
   raw: unknown,
   options: ValidateSurfaceOptions = {},
@@ -281,6 +311,7 @@ export const validateSurface = (
   }
   if (components.length > 0 && !components.some((component) => component.id === 'root'))
     errors.push('One component must have id "root"');
+  errors.push(...parentErrors(components));
   if (errors.length > 0) return { errors: [...new Set(errors)], ok: false };
 
   const processor = new MessageProcessor([getSchemaCatalog()] as never, undefined, {
