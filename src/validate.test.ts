@@ -134,6 +134,39 @@ describe('validateSurface', () => {
   });
 });
 
+describe('one parent per component', () => {
+  const surface = (rootChildren: string[]) => [
+    { createSurface: { catalogId: A2UI_CATALOG_ID, surfaceId: 'persona' }, version: '1.0' },
+    {
+      updateComponents: {
+        components: [
+          { children: rootChildren, component: 'Column', id: 'root' },
+          { children: ['how_md'], component: 'Section', id: 'sec_how', title: 'What it means' },
+          { component: 'Markdown', id: 'how_md', text: 'High value, high churn risk.' },
+        ],
+        surfaceId: 'persona',
+      },
+      version: '1.0',
+    },
+  ];
+
+  // A persona card listed each Section's child in the root Column too, and drew every one twice.
+  it('refuses a component placed under two parents, naming both', () => {
+    const result = validateSurface(surface(['sec_how', 'how_md']));
+    expect(!result.ok && result.errors).toEqual([
+      'how_md is placed under root and sec_how: list each component under one parent only',
+    ]);
+  });
+
+  it('accepts the same card with each component under one parent', () => {
+    expect(validateSurface(surface(['sec_how'])).ok).toBe(true);
+  });
+
+  it('lets a templated list reuse its item component', () => {
+    expect(validateSurface(report).ok).toBe(true);
+  });
+});
+
 describe('charts', () => {
   const chart = (data: unknown[]) =>
     validateSurface([
